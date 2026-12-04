@@ -106,6 +106,7 @@ body.busy #stage{cursor:grabbing}
   <nav>
     <button id="btnToc">目录</button>
     <button id="btn3d">3D 展台</button>
+    <button id="btnWall">试贴砖</button>
     <button id="btnZoom">放大</button>
     <button id="btnFull">全屏</button>
   </nav>
@@ -397,6 +398,7 @@ function applyD3() {
   sc.setProperty('--ry', ry.toFixed(1) + 'deg');
   sc.setProperty('--sc', d3scale.toFixed(2));
 }
+$('#btnWall').onclick = () => { location.href = 'wall.html'; };
 $('#btn3d').onclick = () => {
   d3i = Math.min(N - 1, 2 * sp + 1);
   paintD3();
