@@ -1,0 +1,212 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>广陶 · 别墅试贴砖</title>
+<style>
+:root{--gold:#c8a15a;--gold2:#e8c98b;--line:#2a2a2c;--txt:#e9e6df}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0a0a0b;color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft Yahei",system-ui,sans-serif;overflow:hidden}
+header{position:fixed;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:20;background:linear-gradient(#0a0a0b 65%,rgba(10,10,11,0))}
+header b{color:var(--gold2);font-size:15px;letter-spacing:.05em}
+header a{color:#cfc7b8;font-size:13px;text-decoration:none;border:1px solid var(--line);padding:7px 12px;border-radius:8px}
+header a:hover{color:var(--gold2);border-color:var(--gold)}
+#stage{position:fixed;inset:54px 0 118px;display:grid;place-items:center;overflow:hidden}
+#frame{position:relative;line-height:0;box-shadow:0 24px 60px rgba(0,0,0,.6);border-radius:4px;overflow:hidden}
+#frame img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+#tex{position:absolute;left:0;top:0;width:512px;height:512px;transform-origin:0 0;background-size:120px;background-repeat:repeat;mix-blend-mode:multiply;opacity:.92;pointer-events:none;will-change:transform}
+#grout{position:absolute;left:0;top:0;width:512px;height:512px;transform-origin:0 0;pointer-events:none;opacity:.55;mix-blend-mode:multiply;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.5) 0 1.5px,rgba(0,0,0,0) 1.5px 120px),
+             repeating-linear-gradient(90deg,rgba(0,0,0,.5) 0 1.5px,rgba(0,0,0,0) 1.5px 120px);
+  -webkit-mask-image:linear-gradient(180deg,#000 85%,transparent);mask-image:linear-gradient(180deg,#000 85%,transparent)}
+#shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.05),rgba(0,0,0,.18) 60%,rgba(0,0,0,.3));mix-blend-mode:soft-light}
+.handle{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2px solid var(--gold);background:rgba(20,20,22,.75);cursor:grab;z-index:5;box-shadow:0 0 0 4px rgba(200,161,90,.15)}
+.handle:active{cursor:grabbing;background:var(--gold)}
+.panel{position:fixed;left:0;right:0;bottom:0;padding:12px 16px 16px;background:linear-gradient(rgba(10,10,11,0),#0a0a0b 40%);display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:20}
+.sw{width:62px;height:62px;border-radius:8px;border:2px solid transparent;background-size:cover;cursor:pointer;position:relative;transition:.18s}
+.sw:hover{transform:translateY(-2px)}
+.sw.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,161,90,.22)}
+.sw span{position:absolute;bottom:-16px;left:0;right:0;text-align:center;font-size:10px;color:#8a857c}
+.ctrl{display:flex;align-items:center;gap:8px;font-size:12px;color:#a9a29a}
+input[type=range]{width:96px;accent-color:var(--gold)}
+.btn{background:#141416;border:1px solid var(--line);color:#cfc7b8;padding:8px 14px;border-radius:8px;font-size:12px;cursor:pointer}
+.btn:hover{border-color:var(--gold);color:var(--gold2)}
+.btn.on{background:var(--gold);color:#141416;border-color:var(--gold)}
+#tip{position:fixed;top:60px;left:50%;transform:translateX(-50%);font-size:12px;color:#7d7468;background:#141416cc;padding:6px 14px;border-radius:999px;z-index:15}
+@media(max-width:640px){.sw{width:48px;height:48px}.panel{gap:10px;padding:8px 10px 12px}}
+</style>
+</head>
+<body>
+<header>
+  <b>别墅试贴砖 · 实时渲染</b>
+  <a href="index.html">← 回到画册</a>
+</header>
+
+<div id="stage">
+  <div id="frame">
+    <img id="house" src="house1.jpg" alt="别墅">
+    <div id="tex"></div>
+    <div id="grout"></div>
+    <div id="shade"></div>
+  </div>
+</div>
+<div id="tip">拖动四个金色圆点，把砖面框到外墙上</div>
+
+<div class="panel">
+  <div style="display:flex;gap:14px">
+    <div class="sw on" data-i="0" style="background-image:url('tex/t1.jpg')"><span>烟粉红</span></div>
+    <div class="sw" data-i="1" style="background-image:url('tex/t2.jpg')"><span>咖啡棕</span></div>
+    <div class="sw" data-i="2" style="background-image:url('tex/t3.jpg')"><span>星岩红</span></div>
+    <div class="sw" data-i="3" style="background-image:url('tex/t4.jpg')"><span>墨玉绿</span></div>
+  </div>
+  <div class="ctrl"><label>浓度</label><input id="opacity" type="range" min="0" max="100" value="92"></div>
+  <div class="ctrl"><label>砖缝</label><input id="grid" type="range" min="0" max="600" value="120"></div>
+  <button class="btn on" id="btnBlend">正片叠底</button>
+  <button class="btn" id="btnCompare">看原图</button>
+  <button class="btn" id="btnReset">复位四角</button>
+</div>
+
+<script>
+const FRAME_MAX_W = 1080;
+const H = document.getElementById('house'), FRAME = document.getElementById('frame'),
+      TEX = document.getElementById('tex'), STAGE = document.getElementById('stage');
+const TEXW = 512, TEXH = 512;
+const TEXS = ['tex/t1.jpg', 'tex/t2.jpg', 'tex/t3.jpg', 'tex/t4.jpg'];
+
+/* 四角（以原图 1400×779 为基准的归一化坐标） */
+const PRESETS = [
+  [[0.588, 0.145], [0.796, 0.132], [0.802, 0.952], [0.592, 0.958]]
+];
+let pts = PRESETS[0].map(p => p.slice());
+let curTex = 0, blend = 'multiply', compare = false;
+
+/* ---------- 把画面缩放到可用区域 ---------- */
+function layout() {
+  const r = STAGE.getBoundingClientRect();
+  const w = Math.min(FRAME_MAX_W, r.width - 32, (r.height - 24) * (1400 / 779));
+  FRAME.style.width = w + 'px';
+  FRAME.style.height = (w * 779 / 1400) + 'px';
+  placeHandles();
+  applyMatrix();
+}
+window.addEventListener('resize', layout);
+
+/* ---------- 四角把手 ---------- */
+const handles = [];
+for (let i = 0; i < 4; i++) {
+  const d = document.createElement('div');
+  d.className = 'handle';
+  d.dataset.i = i;
+  FRAME.appendChild(d);
+  handles.push(d);
+  d.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    d.setPointerCapture(e.pointerId);
+    const move = ev => {
+      const b = FRAME.getBoundingClientRect();
+      let x = (ev.clientX - b.left) / b.width, y = (ev.clientY - b.top) / b.height;
+      x = Math.max(-.05, Math.min(1.05, x)); y = Math.max(-.05, Math.min(1.05, y));
+      pts[i] = [x, y];
+      placeHandles(); applyMatrix();
+    };
+    const up = () => { d.removeEventListener('pointermove', move); d.removeEventListener('pointerup', up); };
+    d.addEventListener('pointermove', move);
+    d.addEventListener('pointerup', up);
+  });
+}
+function placeHandles() {
+  const b = FRAME.getBoundingClientRect();
+  handles.forEach((h, i) => {
+    h.style.left = (pts[i][0] * b.width) + 'px';
+    h.style.top = (pts[i][1] * b.height) + 'px';
+  });
+}
+
+/* ---------- 单应矩阵：纹理方框 → 四边形 ---------- */
+function homography(src, dst) {
+  // 解 8 元线性方程（源为矩形角点）
+  const A = [], b = [];
+  for (let i = 0; i < 4; i++) {
+    const [x, y] = src[i], [u, v] = dst[i];
+    A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+    A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
+  }
+  // 高斯消元
+  for (let c = 0; c < 8; c++) {
+    let p = c;
+    for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+    [A[c], A[p]] = [A[p], A[c]]; [b[c], b[p]] = [b[p], b[c]];
+    const piv = A[c][c] || 1e-9;
+    for (let k = c; k < 8; k++) A[c][k] /= piv;
+    b[c] /= piv;
+    for (let r = 0; r < 8; r++) {
+      if (r === c) continue;
+      const f = A[r][c];
+      if (!f) continue;
+      for (let k = c; k < 8; k++) A[r][k] -= f * A[c][k];
+      b[r] -= f * b[c];
+    }
+  }
+  const [a, bb, c, d, e, f, g, h] = b;
+  return [[a, bb, c], [d, e, f], [g, h, 1]];
+}
+
+function applyMatrix() {
+  const b = FRAME.getBoundingClientRect();
+  const dst = pts.map(p => [p[0] * b.width, p[1] * b.height]);
+  const src = [[0, 0], [TEXW, 0], [TEXW, TEXH], [0, TEXH]];
+  const m = homography(src, dst);
+  // CSS matrix3d 是列主序
+  const mtx = 'matrix3d(' + [
+    m[0][0], m[1][0], 0, m[2][0],
+    m[0][1], m[1][1], 0, m[2][1],
+    0, 0, 1, 0,
+    m[0][2], m[1][2], 0, m[2][2]
+  ].map(n => (+n).toFixed(6)).join(',') + ')';
+  TEX.style.transform = mtx;
+  const gr = document.getElementById('grout');
+  if (gr) gr.style.transform = mtx;
+}
+
+/* ---------- 控件 ---------- */
+document.querySelectorAll('.sw').forEach(el => {
+  el.onclick = () => {
+    document.querySelectorAll('.sw').forEach(x => x.classList.remove('on'));
+    el.classList.add('on');
+    curTex = +el.dataset.i;
+    TEX.style.backgroundImage = 'url("' + TEXS[curTex] + '")';
+  };
+});
+TEX.style.backgroundImage = 'url("' + TEXS[0] + '")';
+TEX.style.backgroundSize = document.getElementById('grid').value + 'px';
+document.getElementById('opacity').oninput = e => TEX.style.opacity = (e.target.value / 100);
+document.getElementById('grid').oninput = e => {
+  const g = +e.target.value;
+  TEX.style.backgroundSize = g + 'px';
+  const gr = document.getElementById('grout');
+  if (gr) gr.style.background = 'repeating-linear-gradient(0deg,rgba(0,0,0,.5) 0 1.5px,rgba(0,0,0,0) 1.5px ' + g + 'px),' +
+    'repeating-linear-gradient(90deg,rgba(0,0,0,.5) 0 1.5px,rgba(0,0,0,0) 1.5px ' + g + 'px)';
+};
+document.getElementById('btnBlend').onclick = e => {
+  blend = blend === 'multiply' ? 'normal' : 'multiply';
+  TEX.style.mixBlendMode = blend;
+  e.target.classList.toggle('on', blend === 'multiply');
+  e.target.textContent = blend === 'multiply' ? '正片叠底' : '直接覆盖';
+};
+document.getElementById('btnCompare').onclick = e => {
+  compare = !compare;
+  TEX.style.display = compare ? 'none' : 'block';
+  e.target.classList.toggle('on', compare);
+  e.target.textContent = compare ? '看效果' : '看原图';
+};
+document.getElementById('btnReset').onclick = () => {
+  pts = PRESETS[0].map(p => p.slice()); placeHandles(); applyMatrix();
+};
+
+/* ---------- 启动 ---------- */
+layout();
+setTimeout(() => { const t = document.getElementById('tip'); if (t) t.style.opacity = 0; }, 6000);
+</script>
+</body>
+</html>
