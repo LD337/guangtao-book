@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>广陶·别墅外墙砖 产品大全</title>
+<style>
+:root{--gold:#c8a15a;--gold2:#e8c98b;--bg:#0b0b0c;--panel:#141416;--line:#2a2a2c;--txt:#e9e6df;--pw:520px;--ph:770px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:radial-gradient(120% 90% at 50% 0%,#1a1a1c 0%,#0a0a0b 60%,#060607 100%);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft Yahei",system-ui,sans-serif;overflow:hidden}
+/* ---------- 顶栏 ---------- */
+header{position:fixed;top:0;left:0;right:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:40;background:linear-gradient(#0b0b0c 60%,rgba(11,11,12,0))}
+.brand b{font-size:16px;letter-spacing:.06em;color:var(--gold2)}
+.brand small{display:block;font-size:10px;letter-spacing:.28em;color:#7d7468;margin-top:2px}
+nav{display:flex;gap:6px}
+nav button{background:none;border:1px solid transparent;color:#cfc7b8;font-size:13px;padding:7px 12px;border-radius:8px;cursor:pointer;transition:.2s}
+nav button:hover{border-color:var(--line);color:var(--gold2);background:#151516}
+/* ---------- 舞台 ---------- */
+#stage{position:fixed;inset:56px 0 58px;display:grid;place-items:center;perspective:2400px;perspective-origin:50% 46%;touch-action:none}
+#book{position:relative;width:calc(var(--pw)*2);height:var(--ph);transform-style:preserve-3d;transform:rotateX(7deg) rotateY(0deg) scale(.995);transition:transform .6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 34px 40px rgba(0,0,0,.65))}
+#book::after{content:"";position:absolute;left:2%;right:2%;bottom:-16px;height:26px;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.75),rgba(0,0,0,0));filter:blur(6px);transform:translateZ(-40px)}
+.sheet{position:absolute;top:0;width:var(--pw);height:var(--ph);overflow:hidden;background:#fff;backface-visibility:hidden}
+.sheet.l{left:0;border-radius:3px 0 0 3px;box-shadow:inset -18px 0 26px -18px rgba(0,0,0,.55)}
+.sheet.r{left:var(--pw);border-radius:0 3px 3px 0;box-shadow:inset 18px 0 26px -18px rgba(0,0,0,.55)}
+.sheet img{width:100%;height:100%;object-fit:cover;display:block}
+/* 书脊阴影 */
+#book::before{content:"";position:absolute;left:calc(var(--pw) - 14px);width:28px;top:0;bottom:0;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.42) 45%,rgba(0,0,0,.42) 55%,rgba(0,0,0,0));z-index:5;pointer-events:none}
+/* 书页厚度 */
+.thick{position:absolute;top:6px;bottom:6px;width:7px;background:repeating-linear-gradient(90deg,#a9a294 0 1px,#6f6a60 1px 2px);transform:translateZ(-3px);opacity:.85}
+.thick.l{left:-7px;border-radius:3px 0 0 3px}
+.thick.r{right:-7px;border-radius:0 3px 3px 0}
+/* ---------- 翻动的那一页 ---------- */
+#leaf{position:absolute;top:0;left:var(--pw);width:var(--pw);height:var(--ph);transform-origin:left center;transform-style:preserve-3d;display:none;will-change:transform;z-index:9}
+.face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;background:#fff}
+.face.f{border-radius:0 3px 3px 0}
+.face.b{transform:rotateY(180deg);border-radius:3px 0 0 3px}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.gloss{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:10}
+/* ---------- 箭头 ---------- */
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:74px;display:grid;place-items:center;font-size:26px;color:var(--gold2);background:rgba(18,18,20,.72);border:1px solid var(--line);border-radius:10px;cursor:pointer;z-index:30;transition:.18s;backdrop-filter:blur(4px)}
+.arrow:hover{background:var(--gold);color:#141416;border-color:var(--gold)}
+.arrow:disabled{opacity:.18;pointer-events:none}
+#prev{left:14px}#next{right:14px}
+/* ---------- 底栏 ---------- */
+footer{position:fixed;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;justify-content:center;gap:10px;z-index:40;background:linear-gradient(rgba(11,11,12,0),#0b0b0c 45%)}
+.pill{display:flex;align-items:center;gap:8px;background:#141416;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.pill button{background:none;border:0;color:#cfc7b8;font-size:13px;cursor:pointer;padding:2px 4px}
+.pill button:hover{color:var(--gold2)}
+#pNow{min-width:66px;text-align:center;font-size:13px;color:#e9e6df}
+#pTot{font-size:12px;color:#7d7468}
+#tip{font-size:12px;color:#6f6a61;min-width:120px;text-align:center}
+#bar{position:fixed;left:0;right:0;bottom:0;height:2px;background:#1b1b1d}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .35s}
+/* ---------- 目录 ---------- */
+#toc{position:fixed;top:0;left:0;bottom:0;width:290px;background:#101012;border-right:1px solid var(--line);transform:translateX(-100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:60;display:flex;flex-direction:column}
+#toc.on{transform:none}
+#toc h3{margin:0;padding:18px 18px 12px;font-size:13px;letter-spacing:.2em;color:var(--gold)}
+#tocList{overflow:auto;flex:1;padding:0 8px 18px}
+#tocList a{display:block;padding:9px 12px;font-size:13px;color:#cfc7b8;text-decoration:none;border-radius:7px;cursor:pointer}
+#tocList a:hover{background:#1a1a1c;color:var(--gold2)}
+#tocList a i{float:right;font-style:normal;font-size:11px;color:#6f6a61}
+#tocMask{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.25s;z-index:55}
+#tocMask.on{opacity:1;pointer-events:auto}
+/* ---------- 放大 ---------- */
+#zoom{position:fixed;inset:0;background:#050505;z-index:80;display:none;overflow:hidden;cursor:grab}
+#zoom.on{display:block}
+#zoom img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(1);transition:transform .12s linear;max-width:none}
+#zoom .hint{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);font-size:12px;color:#7d7468;background:#141416cc;padding:6px 12px;border-radius:999px}
+/* ---------- 3D 展台 ---------- */
+#d3{position:fixed;inset:0;background:radial-gradient(60% 55% at 50% 38%,#212124,#08080a 72%);z-index:90;display:none;perspective:1500px;overflow:hidden}
+#d3.on{display:block}
+#d3 .scene{position:absolute;left:50%;top:48%;width:0;height:0;transform-style:preserve-3d;
+  transform:translate(-50%,-50%) rotateX(var(--rx,10deg)) rotateY(var(--ry,-24deg)) scale(var(--sc,1))}
+#d3 .card{position:absolute;width:340px;height:340px;left:-170px;top:-170px;transform-style:preserve-3d;transition:transform .2s}
+#d3 .face{position:absolute;inset:0;border-radius:3px;background-size:cover;background-position:center;background-image:var(--tex);backface-visibility:hidden}
+#d3 .face.front{box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 0 80px rgba(0,0,0,.55)}
+#d3 .face.back{transform:translateZ(-18px) rotateY(180deg);filter:brightness(.38) saturate(.55)}
+#d3 .edge{position:absolute;background:linear-gradient(180deg,#d8d2c4,#8c867a);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+#d3 .eg-l{left:-18px;top:0;width:18px;height:100%;transform-origin:left center;transform:rotateY(-90deg)}
+#d3 .eg-r{right:-18px;top:0;width:18px;height:100%;transform-origin:right center;transform:rotateY(90deg)}
+#d3 .eg-t{top:-18px;left:0;height:18px;width:100%;transform-origin:top center;transform:rotateX(90deg)}
+#d3 .eg-d{bottom:-18px;left:0;height:18px;width:100%;transform-origin:bottom center;transform:rotateX(-90deg)}
+#d3 .reflect{position:absolute;left:-170px;top:184px;width:340px;height:170px;background-image:var(--tex);background-size:cover;background-position:center;
+  transform:scaleY(-1);opacity:.16;filter:blur(2px);-webkit-mask-image:linear-gradient(to top,#000,transparent 78%);mask-image:linear-gradient(to top,#000,transparent 78%)}
+#d3 .shadow{position:absolute;left:-200px;top:168px;width:400px;height:70px;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.8),rgba(0,0,0,0) 70%);filter:blur(12px)}
+#d3 .hud{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:10px;z-index:5}
+#d3 .hud button{background:#141416;border:1px solid var(--line);color:#cfc7b8;padding:9px 16px;border-radius:999px;font-size:13px;cursor:pointer}
+#d3 .hud button:hover{border-color:var(--gold);color:var(--gold2)}
+#d3 .close{position:absolute;top:16px;right:16px;background:#141416;border:1px solid var(--line);color:#cfc7b8;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer;z-index:6}
+#d3 .hint{position:absolute;top:20px;left:20px;font-size:12px;color:#8a857c;line-height:1.7}
+body.busy #stage{cursor:grabbing}
+@media (max-width:820px){
+  header{height:50px;padding:0 10px}
+  .brand small{display:none}.brand b{font-size:13px;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+  nav button{padding:6px 8px;font-size:12px}
+  #stage{inset:50px 0 54px;perspective:1600px}
+  .arrow{display:none}
+  footer{height:54px}
+  #tip{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b>广陶·别墅外墙砖 产品大全</b><small>GUANGTAO · VILLA EXTERIOR WALL TILE</small></div>
+  <nav>
+    <button id="btnToc">目录</button>
+    <button id="btn3d">3D 展台</button>
+    <button id="btnZoom">放大</button>
+    <button id="btnFull">全屏</button>
+  </nav>
+</header>
+
+<main id="stage">
+  <div id="book">
+    <div class="thick l"></div>
+    <div class="sheet l"><img id="imgL" alt=""></div>
+    <div class="sheet r"><img id="imgR" alt=""></div>
+    <div id="leaf">
+      <div class="face f"><img id="imgF" alt=""></div>
+      <div class="face b"><img id="imgB" alt=""></div>
+      <div class="gloss" id="gloss"></div>
+    </div>
+    <div class="thick r"></div>
+  </div>
+  <button class="arrow" id="prev">‹</button>
+  <button class="arrow" id="next">›</button>
+</main>
+
+<footer>
+  <div class="pill">
+    <button id="pPrev">◀</button>
+    <span id="pNow">1</span>
+    <span id="pTot">/ 200</span>
+    <button id="pNext">▶</button>
+  </div>
+  <span id="tip"></span>
+</footer>
+<div id="bar"><i></i></div>
+
+<aside id="toc"><h3>目录</h3><div id="tocList"></div></aside>
+<div id="tocMask"></div>
+
+<div id="zoom"><img id="zoomImg" alt=""><div class="hint">滚轮缩放 · 拖拽平移 · Esc 关闭</div></div>
+
+<div id="d3">
+  <div class="scene" id="scene">
+    <div class="shadow"></div>
+    <div class="reflect"></div>
+    <div class="card" id="card">
+      <div class="face front"></div>
+      <div class="face back"></div>
+      <div class="edge eg-l"></div><div class="edge eg-r"></div>
+      <div class="edge eg-t"></div><div class="edge eg-d"></div>
+    </div>
+  </div>
+  <div class="hint">拖动旋转 · 滚轮远近 · 双击复位 · 当前页即材质</div>
+  <button class="close" id="d3Close">✕</button>
+  <div class="hud">
+    <button id="d3Prev">◀ 上一张</button>
+    <button id="d3Next">下一张 ▶</button>
+    <button id="d3Skin">换材质</button>
+  </div>
+</div>
+
+<script>
+const PAGES = [{"src":"../pages/001.webp","thumb":"../pages_thumb/001.webp","hd":"../pages_hd/001.webp","t":"五厂另墅孬砖 广品大全 P R O D U C TS CATALOG"},{"src":"../pages/002.webp","thumb":"../pages_thumb/002.webp","hd":"../pages_hd/002.webp","t":""},{"src":"../pages/003.webp","thumb":"../pages_thumb/003.webp","hd":"../pages_hd/003.webp","t":"墙用 广 陶"},{"src":"../pages/004.webp","thumb":"../pages_thumb/004.webp","hd":"../pages_hd/004.webp","t":"品片卑简介 广陶 ． 别墅外墙砖系广宁广陶陶瓷有限公司旗下品牌 ， 前身为始建于 19 89 年的广东省佛山市南方 建筑陶瓷厂 ， 是一家专注于高端外墙砖 37 年的行业龙头品牌 。 一直被模仿 ， 从未被超越 ！ 广陶 · 别墅外墙砖坚持并践行 “ 创新为企业发展核心驱动力 ” 的发展理 、 ， 坚持产品创新研发投入 。 践行数十载 ， 拥有多项国家发明专利 、 实用新型专利 、 外观专利 ， 形成了包括 现代风一一贝聿铭大师系列 、 大 G 系列 、 星纹系列 、 新国风 1.0 五行系列 、 礼承 ， 族徽 / 铭牌 、 王秀岩 、 丹霞石 、 秦韵石 、 王秀石 、 珠壁石 、 星钻 、 星闪万相 、 金砂岩 、 景致系列 、 戈壁砂影 、 磨砂砖 、 丹青石 、 霞辉岩 、 仿劈开 、 点金系列等等系列产品线等高端外墙产品体系 。 产品纹理逼真 、 颜色自然且历久弥新 ， 受到业界认可和 市场追捧 ； 其中 ， 王秀岩系列并通过不断的升级迭代 ， 已成为高端外墙砖的风向标 。 厚植深耕 ， 盛誉满载 ！ 正是 3 7 年的矢志筑造 ， 广陶 ， 别墅外墙砖先后获得 “ 高新技"},{"src":"../pages/005.webp","thumb":"../pages_thumb/005.webp","hd":"../pages_hd/005.webp","t":"ABOUT GUANGTAO"},{"src":"../pages/006.webp","thumb":"../pages_thumb/006.webp","hd":"../pages_hd/006.webp","t":"目录 CONTENTS 现代风 · 贝聿铭大师系列 金塔系列 中银系列 苏博系列 200 × 400mm 300 × 300mT 广陶 ． 大 G 系列 广陶 ． 星纹系列 新国风 1.0 五行系列 一 06 一 08 一 09 一 26 一 30 一 38 一 42 一 46 一 50 一 52 一 60 一 72 一 78 一 82 一 86 一 88 一 98 - ] 00 - 106 星钻 王秀石系列 诱石 金砂岩 珠壁石 秦韵石 戈壁砂影 磨砂砖 丹青石 仿劈开 霞辉石 225 × 25mm 620 × 引 0mm 620 × 引 0mm 227 × 60mm 227 × 60mm 240 × 60mm 227 × 60mm 240 × 60mm 240 × 60mm 250 × 40mm 一 1 1 0 一 1 1 8 - 124 一 ] 28 - 132 - 134 - ] 36 - ] 38 一 ] 40 景致系列 简欧风尚 简欧风情 600 × 巧 0mm 600 × 巧 0mm 景致系列 ， 黄金搭档 义金 ． 白虎曜金 0 仁木 ． 青龙栖木 @ 智水 ， 玄武静"},{"src":"../pages/007.webp","thumb":"../pages_thumb/007.webp","hd":"../pages_hd/007.webp","t":""},{"src":"../pages/008.webp","thumb":"../pages_thumb/008.webp","hd":"../pages_hd/008.webp","t":"1 9 89 卢浮宫金字塔 i 上光线耒做没 i 十 透明且何体与历史活 四 90 中以厦 以且何塑适帙序 层叠同上 ， 主长无限 2006 苏罪物馆 把中国心留在这里 东方留白与现代利落 贝聿铭大师系列 ， 让大师气派不止被仰望 ， 也能落在当代人的家中 ， 成为可见的风格 、 可感的光影 ， 以及可长久栖居的守护 。 贝聿铭 ， 是享誉世界的现代主义建筑大师 ， “ 光线魔术师 \" ， 首位普利兹克奖华裔得主 ， 是让世界看见华人建筑智慧的时代巨匠 ， 华人建筑师的天花板 。 贝聿铭先生一生都在探索 一个命题 ： 如何让建筑回应自然 ， 让空间服务于人的生活 ， 并在时间中保持持久的美感 。 从 卢浮宫的金字塔 ， 到苏州博物馆的片石山水 ， 贝聿铭先生始终坚持 “ 以光为引 、 以几何为 骨 、 以自然为境 ” 设计理念 。 他让三角形不再是冷峻的图形 ， 而成为光线进入建筑的通道 ， 成为东方智慧与世界对话的语言 。 广陶贝聿铭大师系列 ， 正是从大师的建筑理念出发 ， 产 品以三角形几何构图为核心 ， 将贝聿铭建筑中具有代表性的斜面 、 折线与层叠关系 ， 转化 为外墙砖及立"},{"src":"../pages/009.webp","thumb":"../pages_thumb/009.webp","hd":"../pages_hd/009.webp","t":"現代风 华人之光 · 光耀门庭 贝聿铭大师系列 GUANGTAO MODERN STYLE 亠 中银系列 苏博系列 PRIDE OF THE CHINESE GLORY TO THE FAMILY"},{"src":"../pages/010.webp","thumb":"../pages_thumb/010.webp","hd":"../pages_hd/010.webp","t":"风 贝居系列 中银 ， 腰线 YJC21B810C ， 202 × 405 × 12 ， 5mm ． 4 片 / 箱 ， 7 ． 5KG / 箱 中银系列 SinoSiIver CoIIection 中银 ， 柱花 ZJC11B810C ， 3 0 0 × 3 0 0 × 1 2 ， 5 m m ． 4 片 / 箱 ． 8 巧 KG / 箱 ， 应用范围 | 局部搭配 、 装饰 、 腰线 、 柱花等 层叠塑韵 男启峰境 几何为骨 大宅呈威 0 远眺磅礴 细品层次 匠心锻造 抗蚀耐候 本系列寓意层层向上 ， 步步新生 。 它由富有秩序的立体构成 ， 褪去生硬的工业感 ， 在沉稳的基底上叠加温和 而清晰的层次 。 它象征着抵达更高处的坚持 ， 在每一个阶段 ， 都拥有重新出发 、 持续向上的力量 。"},{"src":"../pages/011.webp","thumb":"../pages_thumb/011.webp","hd":"../pages_hd/011.webp","t":"风 贝居系列 金塔 ． 腰线 YJB21A390A ， 202 × 405 × 12 ． 5mm ． 4 片 / 箱 •8KG/ 箱 金曜凝釉 光影筻墅 塔序立形 气度巍然 远呈宏境 近见流光 应金塔系列 丿乙厂冫勺趋务一 金塔 ． 柱花 ZJB11A390A ， 3 00 × 3 0 0 × 1 2 ， 5 m m ． 4 片 / 箱 ． 9 巧 KG / 箱 ， 应用范围 ] 局部搭配 、 装饰 、 腰线 、 柱花等 金质焕彩 灿然生辉 本系列寓意 ， 金字塔 ， 象征着稳定 、 秩序与向上的力量 。 它扎根于大地 ， 向天空延伸 ， 寓意立足当下并保持面 向未来的想象与追求 。 金字塔系列以鲜明的几何构成 ， 传递坚定 、 理性而富有力量的建筑精神 ， 赋予建筑扌廷拔 、 开 阔的视觉气质 。 它以简驭繁 ， 让建筑在秩序之中呈现气度 ， 在现代之中保有与自然相处的从容 。"},{"src":"../pages/012.webp","thumb":"../pages_thumb/012.webp","hd":"../pages_hd/012.webp","t":""},{"src":"../pages/013.webp","thumb":"../pages_thumb/013.webp","hd":"../pages_hd/013.webp","t":"风 公苏博系列 贝居系列 莠石产步 苏博 ． 腰线 苏博 ， 柱花 ZJD11AA153B YJD21AA 巧 3B ， 202 × 405 × 12 ， 5mm ， 3 0 0 × 3 0 0 × 12 ， 5 m m ． 4 片 / 箱 ． 8 ， 5KG / 箱 ． 4 片 / 箱 ． 8 巧 KG / 箱 ， 应用范围 1 局部搭配 、 装饰 、 腰线 、 柱花等 素韵凝墙 东方栖境 水墨肌理 简雅归真 远观清逸 00 / 皿 精雕塑简 釉铸恒颜 本系列寓意居静 、 藏韵 、 归心 。 摒弃浮夸的视觉表达 ， 以素雅温润的肌理复刻中式留白美学 。 让现代墅居褪去 喧嚣 ， 自带江南清宁气韵 。 一面墙 ， 即是一幅静止的山水 。 于烟火日常中 ， 守住中国人骨子里的静谧雅致与从容气 又 ， 0"},{"src":"../pages/014.webp","thumb":"../pages_thumb/014.webp","hd":"../pages_hd/014.webp","t":""},{"src":"../pages/015.webp","thumb":"../pages_thumb/015.webp","hd":"../pages_hd/015.webp","t":"风 一贝 ． 内川 、 凹血 iil 猁伊"},{"src":"../pages/016.webp","thumb":"../pages_thumb/016.webp","hd":"../pages_hd/016.webp","t":"孬 0"},{"src":"../pages/017.webp","thumb":"../pages_thumb/017.webp","hd":"../pages_hd/017.webp","t":"风 财铭系列 I lll lll"},{"src":"../pages/018.webp","thumb":"../pages_thumb/018.webp","hd":"../pages_hd/018.webp","t":""},{"src":"../pages/019.webp","thumb":"../pages_thumb/019.webp","hd":"../pages_hd/019.webp","t":""},{"src":"../pages/020.webp","thumb":"../pages_thumb/020.webp","hd":"../pages_hd/020.webp","t":"大 G ． 装饰板 YJA65BA636C ， 310 × 620 × 12 ， 5mm ． 4 片 / 箱门 0 ． 34KG / 箱 大 G ． 柱花 YJA243A636C ， 400 × 400 × 12 ． 5mm ． 4 片 / 箱 ． 8 巧 8KG / 箱 · 广陶大 G 系列 大 G ． 腰线 YJA25BA636C ， 300 × 1 5 0 × 1 2 · 5 m m ． 4 片 / 箱 ． 11 ． 9KG / 箱 ， 应用范围 | 窗花 、 装饰 、 转角 、 腰线等 · 灵活铺贴 | 大幅拼花或局部点缀 G 标境 符号臻藏 徽纹雅饰 礼序门庭 煥金雕躍 光影流转 广纳格局 归守家声 釉质稳固 耐污恒美"},{"src":"../pages/021.webp","thumb":"../pages_thumb/021.webp","hd":"../pages_hd/021.webp","t":"GUANGTAO. 广陶大G系业 建豪宅 ． 选大 G 1 L V Monogram 旅行箱 一百多年低调 却从未被忘记 奔驰大 G 驰骋于道路之上 方盒造型 40 年不变 成为永恒的越野图腾 广陶大 G 屹立于建筑之上 以符号成就风格 让建筑因大 G 而更显非凡 独属于品片卑的符号形态 ， 承载着自持守正 、 不逐流俗的精神内核 。 选择大 G 系列 ， 便是拥有一份无可复制的 独特标识 ， 于喧嚣之中保持独有的自我 。 大 G 系列更蕴 “ 广 ” “ 归 ” 之意 ： “ 广 ” 是格局舒展 ， 广纳生活万象 ， 期许家宅 从容有序 ； “ 归 \" 是心之所向 ， 守望游子归途 ， 守护心底不变的乡愁 。 大 G 系列 ， 装点一座建筑 ， 也收藏一家人的故 事 ， 以同源共生的立面构件 ， 镌刻家族故事 ， 筑造跨越时光 、 承载温情的传世家宅 。 采用广陶特有 “ GT 焕金 ” 工艺和 “ A | 微米精雕 ” 工艺 ， 经 1280 ℃ 高温窑变 ， 在砖坯表构筑梯度递变的金属微晶 聚合层 ， 形成若隐若现的微米级金属流光 ， 砖面在光影下呈现出不同效果 。 哑光基底与金"},{"src":"../pages/022.webp","thumb":"../pages_thumb/022.webp","hd":"../pages_hd/022.webp","t":"iiiiiiiiiiiiiiiiiiiiiiiiiiiiniii lillillilllliiiiilillli"},{"src":"../pages/023.webp","thumb":"../pages_thumb/023.webp","hd":"../pages_hd/023.webp","t":"． 广陶大 G 系列 G 标筑境 × 符号臻藏徽纹雅饰 × 礼序门庭焕金雕曜 × 光影流转 广纳格局 × 归守家声釉质稳固 × 耐污恒美 20 一"},{"src":"../pages/024.webp","thumb":"../pages_thumb/024.webp","hd":"../pages_hd/024.webp","t":"星展纹 YJE26BA637C ， 310 × 620 × 12 ， 5mm ． 2 片 / 箱 ． 10 ． 76KG / 箱 自由痞配 雅致精美 星纹浮雕 光影层叠 窑变流光 星泽焕影 星纹纹 YJE65BA637C ， 210 × 410 × 12 ． 5 m m ． 2 片 / 箱 ． 9 ． 4KG / 箱 囗 0 囗囗 灵活铺贴 多元适配 ． 广陶大 G 系列 $ 仫 VUX 巧 星花纹 YJE23BA637C ， 205 × 205 × 12 ， 5mm ． 4 片 / 箱 ． 生 8KG / 箱 ， 应用范围 | 窗花 、 装饰 、 转角 、 腰线等 · 灵活铺贴 | 大幅拼花或局部点缀 一 2 3"},{"src":"../pages/025.webp","thumb":"../pages_thumb/025.webp","hd":"../pages_hd/025.webp","t":"一砖星纹 ， 满宅清光军 STAR V E IN S E R | E S GUANGTAO 广陶星纹 “ 1 撷取夜空星辰错落排布的自然肌理 ， 提炼星点交织的几何线条 ， 融合现代建筑审美 ， 转化 为外墙砖表面的星形纹路 。 将漫天星轨凝练于别墅立面 ， 让乡墅建筑与浩瀚星空遥相呼应 。 每 款产品各有线条变化 ， 以不同形态的纹样组合 ， 打造富有秩序感的建筑外立面 ， 兼具简约质感 与东方浪漫 。 星 ， 象征光明 、 顺与璀璨 。 星纹镌刻于墙面 ， 寓意家宅承星之光 ， 星光护宅 ； 星纹脉络连 绵交织 ， 熠熠生辉 ， 寓意繁星相伴 、 福运汇聚 。 把星空的美好期许转化在建筑外立面 ， 让房子不 只是居所 ， 更是承载一家人星光愿景的载体 。 22 一"},{"src":"../pages/026.webp","thumb":"../pages_thumb/026.webp","hd":"../pages_hd/026.webp","t":"0 一砖星纹 ， 满宅清 一 2 5"},{"src":"../pages/027.webp","thumb":"../pages_thumb/027.webp","hd":"../pages_hd/027.webp","t":"． 广陶大 G 系列 SM V[W fS 自由搭配 × 雅致精美 24 一 星纹浮雕 × 光影层叠 窑变流光 × 星泽焕影 灵活铺贴 × 多元适配"},{"src":"../pages/028.webp","thumb":"../pages_thumb/028.webp","hd":"../pages_hd/028.webp","t":"金 ， 小腰线 XGJD11A308A ， 1 50 × 300 × 12 ， 5mm 口 0 片 / 箱口 2 巧 KG / 箱 适用场景 金 ， 窗花 XGJE15A308A ， 620 × 310 × 12 巧 mm 巧片 / 箱 ． 23 ， 5KG / 箱 5 片拼接展示 回 ， ～ 回 国作登字 ． 202 孓 F ． 00100876 版权所有 ， 仿冒必究 ！ 一 27"},{"src":"../pages/029.webp","thumb":"../pages_thumb/029.webp","hd":"../pages_hd/029.webp","t":"金 ， 大腰线 XGJC13A308A ， 210 × 410 × 1 2 ， 5 m m 四片 / 箱口 8 ， 6KG / 箱 XGJB 巧 A308A ， 310 × 620 × 12 ， 5mm ． 2 片 / 箱 ， 9 ． 4KG / 箱 白虎 ， 柱花 XGJA14A308A ， 400 × 400 × 12 巧 mm ． 2 片 / 箱 ． 8 ． 2KG / 箱 早闪工艺 26 一 82 。 燕尾榫 密贴无缝 1200 ℃ 高温烧制"},{"src":"../pages/030.webp","thumb":"../pages_thumb/030.webp","hd":"../pages_hd/030.webp","t":"囗口@0 [ = O 亠亠 O 匚一二 ， 冖过冖 亠 O 匚 I 亠 O 亠亠 O 亠 一 29"},{"src":"../pages/031.webp","thumb":"../pages_thumb/031.webp","hd":"../pages_hd/031.webp","t":""},{"src":"../pages/032.webp","thumb":"../pages_thumb/032.webp","hd":"../pages_hd/032.webp","t":"禾 ， 小腰线 XGMD11A208A ， 1 50 × 300 × 1 2 ， 5 m m 口 0 片 / 箱口 2 巧 KG / 箱 木 ， 窗花 XGME 巧 A208A ， 620 × 310 × 12 巧 mm 巧片 / 箱 ． 23 巧 KG / 箱 适用场景 新中式别墅 、 新中式合院 、 新东方禅意宅邸等 。 5 片拼接展示 国作登字 · 2025 · F ． 00100877 版权所有 ， 仿冒必究 ！"},{"src":"../pages/033.webp","thumb":"../pages_thumb/033.webp","hd":"../pages_hd/033.webp","t":"0 木 ， 大腰线 XGMC13A208A ， 210 × 410 × 1 2 ， 5 m m 四片 / 箱口 8 ． 6KG / 箱 XGMB15A208A ， 310 × 620 × 12 ， 5mm ． 2 片 / 箱 ． 9 ． 4KG / 箱 青龙 ， 柱花 XGMA14A208A ， 400 × 400 × 12 巧 mm ． 2 片 / 箱 ． 8 ． 2KG / 箱 星闪工艺 30 一 82 。 燕尾榫 密贴无缝 1200 ℃ 高温烧制"},{"src":"../pages/034.webp","thumb":"../pages_thumb/034.webp","hd":"../pages_hd/034.webp","t":"IIIIUIIIIII llllllllllll 一 33"},{"src":"../pages/035.webp","thumb":"../pages_thumb/035.webp","hd":"../pages_hd/035.webp","t":"0"},{"src":"../pages/036.webp","thumb":"../pages_thumb/036.webp","hd":"../pages_hd/036.webp","t":"水 ， 小腰线 XGSD11A108A ， 1 50 × 300 × 12 ， 5mm 口 0 片 / 箱口 2 巧 KG / 箱 水 ， 窗花 XGSE15A108A ， 620 × 310 × 12 巧 mm 巧片 / 箱 ． 23 巧 KG / 箱 适用场景 新中式别墅 、 新中式合院 、 新东方禅意宅邸等 。 5 片拼接展示 国作登字 ． 202 孓 F ． 00100874 版权所有 ， 仿冒必究 ！ 一 35"},{"src":"../pages/037.webp","thumb":"../pages_thumb/037.webp","hd":"../pages_hd/037.webp","t":"水 ， 大腰线 XGSC13A108A ， 210 × 410 × 1 2 ， 5 m m 四片 / 箱口 8 ． 6KG / 箱 XGSB15A108A ， 310 × 620 × 12 ， 5mm ． 2 片 / 箱 ． 9 ． 4KG / 箱 玄武 ， 柱花 XGSA14A108A ， 400 × 400 × 12 巧 mm ． 2 片 / 箱 ． 8 ． 2KG / 箱 早闪工艺 34 一 82 。 燕尾榫 密贴无缝 1200 ℃ 高温烧制"},{"src":"../pages/038.webp","thumb":"../pages_thumb/038.webp","hd":"../pages_hd/038.webp","t":"一 37"},{"src":"../pages/039.webp","thumb":"../pages_thumb/039.webp","hd":"../pages_hd/039.webp","t":"lllliitll 《 凵 llllillll 凵 3 6 一"},{"src":"../pages/040.webp","thumb":"../pages_thumb/040.webp","hd":"../pages_hd/040.webp","t":"火 ． 小腰线 XGHD11A608A ， 1 50 × 300 × 12 ， 5mm 口 0 片 / 箱口 2 ． 5KG / 箱 火 ， 窗花 XGHE15A608A ， 620 × 310 × 12 巧 mm 巧片 / 箱 ． 23 ， 5KG / 箱 适用场景 新中式别墅 、 新中式合院 、 新东方禅意宅邸等 。 5 片拼接展示 国作登字 ． 2025 手 ． 00100878 版权所有 ， 仿冒必究 ！ 一 3 9"},{"src":"../pages/041.webp","thumb":"../pages_thumb/041.webp","hd":"../pages_hd/041.webp","t":"火 ， 大腰线 XGHC13A608A ， 210 × 410 × 1 2 ， 5 m m 四片 / 箱口 8 ． 6KG / 箱 一 0 过 ． 礼 XGHB15A608A ， 310 × 620 × 12 ， 5mm ． 2 片 / 箱 ． 9 ． 4KG / 箱 朱雀 ， 柱花 XGHA14A608A ， 400 × 400 × 12 巧 mm ． 2 片 / 箱 ． 8 ． 2KG / 箱 早闪工艺 3 8 一 82 。 燕尾榫 密贴无缝 1200 ℃ 高温烧制"},{"src":"../pages/042.webp","thumb":"../pages_thumb/042.webp","hd":"../pages_hd/042.webp","t":"0 一"},{"src":"../pages/043.webp","thumb":"../pages_thumb/043.webp","hd":"../pages_hd/043.webp","t":"田出山是山出山 40 一"},{"src":"../pages/044.webp","thumb":"../pages_thumb/044.webp","hd":"../pages_hd/044.webp","t":"土 ， 小腰线 XGTD11A508A ， 1 50 × 300 × 12 ， 5mm 口 0 片 / 箱口 2 巧 KG / 箱 适用场景 土 ， 窗花 XGTE15A508A ， 620 × 310 × 12 巧 mm 巧片 / 箱 ． 23 巧 KG / 箱 5 片拼接展示 国作登字 ． 202 孓 F ． 00100875 版权所有 ， 仿冒必究 ！ 一 43"},{"src":"../pages/045.webp","thumb":"../pages_thumb/045.webp","hd":"../pages_hd/045.webp","t":"土 ， 大腰线 XGTC13A508A ， 210 × 410 × 1 2 ， 5 m m 四片 / 箱口 8 ， 6KG / 箱 XGTB15A508A ， 310 × 620 × 12 ， 5mm ． 2 片 / 箱 ， 9 ． 4KG / 箱 ． 黄龙 ， 柱花 XGTA14A508A ， 400 × 400 × 12 巧 mm ． 2 片 / 箱 ． 8 ． 2KG / 箱 闪工艺 42 一 82 。 燕尾榫 密贴无缝 1200 ℃ 高温烧制"},{"src":"../pages/046.webp","thumb":"../pages_thumb/046.webp","hd":"../pages_hd/046.webp","t":"i 0 旧 tiÅ 匯 ， 一 45"},{"src":"../pages/047.webp","thumb":"../pages_thumb/047.webp","hd":"../pages_hd/047.webp","t":"忮灬过乜一 44 一"},{"src":"../pages/048.webp","thumb":"../pages_thumb/048.webp","hd":"../pages_hd/048.webp","t":"礼火 ． 窗台板 DWA6579089A 厚土 ， 窗台板 DWA6559588A 适用场景 适配新国风 1 ． 0 五行系列 ， 可用于窗台板 、 柱子 、 墻裙等 。 一 47"},{"src":"../pages/049.webp","thumb":"../pages_thumb/049.webp","hd":"../pages_hd/049.webp","t":"新国风 1.0 五行系列 ． 窗台板 仁木 ， 窗台板 DWA6520050A ． 智水 ， 窗台板 DWA65 ] 9459A ， 310 × 620 × 10 · 2mm ． 6 片 / 箱 ， 23KG / 箱 星闪工艺 4 6 一 82 。 燕尾榫 密贴无缝 1200 ℃ 高温烧制"},{"src":"../pages/050.webp","thumb":"../pages_thumb/050.webp","hd":"../pages_hd/050.webp","t":"口 0 口 施工说明特别提示 本系列产品必须使用 〖 广陶超韧弹性瓷砖百粘胶 〕 并按照施工标准 进行钅甫贴 ， 如不遵照本提示及施工标准使用 ， 由此产生的一切后果 广陶概不负责 ！ 〖 广陶超韧弹性瓷砖百粘胶 〗 施工视频 本系列产品密缝钅甫贴时 ， 应在三米区间留一条 2 毫米膨胀缝 ， 并建议 使用广陶超韧弹性外墙美缝胶 〗 进行填缝 ！ 〖 广陶超韧弹性外墙美缝胶 〗 施工视频 更多施工详情 ， 请咨询当地广陶服务商 ， 感谢您的支持与配合 ！ 广宁广陶陶瓷有限公司 0 超韧性 瓷百苈古 0 孬 ， 0 事 彈性 “ 超彈 一 4 9"},{"src":"../pages/051.webp","thumb":"../pages_thumb/051.webp","hd":"../pages_hd/051.webp","t":""},{"src":"../pages/052.webp","thumb":"../pages_thumb/052.webp","hd":"../pages_hd/052.webp","t":"E L E C A T R 0 C 队 B 0 U 丆 广陶 “ 诱岩 ” 系列新品 ， 设计灵感源于名贯高的天然花菊石纹理 ， 视觉上保留了天然蓓菊岩自然丰富 的质感 ， 质地致密 ， 刚中有柔 ， 富有自然生 。 在国家发明技术专利工艺的匠心加持下 ， “ 诱岩 \" 系列新品在设计上再实现创新突破 ， 以更贴近天然石 材肌理变化的面纹和更原生自然的色彩绐予高端业主源于石材 、 胜于石材的全新设计选择 。 黑白两色的新品 设计 ， 更增添了产品的色彩表现力 ； 精密磨边的细节 ， 让产品无缝密贴大块石材的效 ； 燕尾倒钩底纹工 艺 ， 在确保产品兼容大规格密贴的同时确保牢固不脱落 ， 整体铺贴效柴兼具大气与高端质感 ， 同时比天然石 材更耐新 、 耐用 ， 一百年不褪色 。 全新的黑白两款诱岩新品在冈格上既可用于欧古典冈格 ， 又能体现现代设计元素 ， 广泛适用于多种场 景的外墙立面 。 绐予高端业主更多谩计搭配应用的高品质外塔砖选择 。 、 巛 《 神冫荪 国家发明专利号 :ZL 2018 1 0987883 ． 8"},{"src":"../pages/053.webp","thumb":"../pages_thumb/053.webp","hd":"../pages_hd/053.webp","t":"了 ' 丿 ^ 生 0 、 0 ' “ ， ． 跹学 0 · 0 的 、@ 0 \" 百 0 的宀功丿 《 0000 一丆 07 “ 。 才 ． 窮 0 ． 40 产一"},{"src":"../pages/054.webp","thumb":"../pages_thumb/054.webp","hd":"../pages_hd/054.webp","t":"源于新 ， 胜于石新 ． 至尊芝麻黄 ACF6549240B 6 2 0 × 31 0 × 1 0 · 2 m m 、 6 片 / 箱巧片 / 平方 ． 留缝 8mm ． 23KG / 箱 、 应用风格 | 简欧 、 新中式 、 现代简约 回 · 回 回飞 扫码了解更多详情 物以金为贵 ， 本就特别的金属釉在加入独家配方升级后 ， 提炼出更纯更多变幻效果的 “ 至尊金属釉 ” ， 在不同光线和角度下 ， 呈 现出或华丽贵气的金质质感 、 或精巧幻变的隐奢气质 ， 整体感观更具丰富层次和多维效果 。 至尊 ， 诱岩 ELEGANT ROCK• P R E M 旧 M 至尊金属釉 一 53"},{"src":"../pages/055.webp","thumb":"../pages_thumb/055.webp","hd":"../pages_hd/055.webp","t":"源于新 ， 胜于新 ． 至尊白金麻 ACF6509818B 6 20 × 310 × 1 0 ． 2 m m ． 6 片 / 箱巧片 / 平方 ． 留缝 8mm ． 23KG / 箱 ． 应用风格 | 简欧 、 新中式 、 现代简约 1200 ℃ 高温烧制 0 超强柔性 82 。 燕尾榫 :IP 国家专利 密贴无缝 至尊 ． 诱岩 ELEGANT ROCK• PREMIUM 宀 ' 00 、 0 亠过 巅峰之上 · 再现至尊 秀岩系列贵为高端外墙砖的巅峰之作 ， 纵横市场多年 ， 历来所向披靡 ， 为众多高端业主追捧 ， 奉为经典 ！ 作为秀岩系列原创者的 “ 广陶 ” 日益精进 ， 不舍求变 ， 再创新高 。 以上帝视角将物以金为贵的 “ 至尊金属釉 ” 抛洒其中 ， 熠熠生辉的质变效果里 ， 绽放出 灼灼其华的盛景美感 。 真可谓是 ： 巅峰之上 ， 再现至尊 ！ 52 一"},{"src":"../pages/056.webp","thumb":"../pages_thumb/056.webp","hd":"../pages_hd/056.webp","t":"源于万新 ， 胜于石新 ． 主体 ： 至尊诱岩 ． ACF65098 还 B · 线 ： 王秀石 ， 昆仑黑 ， AKZ6519465B 至尊 ， 诱岩 ELEGANT ROCK• P R E M 旧 M ． 窗线 ： 景致 ． 现代格调 ． D PB19460B 一 55"},{"src":"../pages/057.webp","thumb":"../pages_thumb/057.webp","hd":"../pages_hd/057.webp","t":"源于新 ， 胜于石新 《 《 到的到 0 的 0 0 到到的到到 到到 0 过 0 到 0 过 00 ， 主体 ： 至尊秀岩 ． ACF6509818B · 脚线 ： 秀石 · 昆仑黑 ， AKZ6519465B · 窗线 ： 景致 ， 现代格调 ， DWPB19460B 讧 · “ · 一 1 一囗 00 至尊 ， 诱岩 ELEGANT ROCK• P R E M 旧 M ， 瑋 ～ 0 打中式风格 i. 则弋简约凤格 ． 主体 ： 至尊秀岩 ． ACF65 的 8 还 B · 脚线 ： 秀石 ． 昆仑黑 ． AKZ6519465B 54 一 · 窗线 ： 景致 ． 现代格调 ． D PB19460B"},{"src":"../pages/058.webp","thumb":"../pages_thumb/058.webp","hd":"../pages_hd/058.webp","t":"， 主体 ： 至秀岩 ， ACF6509818B 主体 ： 至尊秀岩 ． ACF6509818B 源于新 ， 胜于石新 孬谴孬的 4 谴孬哮導寻 00 线 ： 秀石 ， 昆仑黑 ， AKZ6519465B 主体搭配 ： 秀岩 M | N 卜 ACF479122B 窗线 ： 景致 ， 现代格调 ， D 喜 PB79090B 0 窗线 ： 景致 ． 现代格调 ． DWPB09817B 至尊 ， 诱岩 ELEGANT ROCK• P R E M 旧 M , 生凵 0 《 搭配 ： 丹霞石 ， ALWG59897C 搭配 ： 丹霞石 ． ALWG19814D 一 57"},{"src":"../pages/059.webp","thumb":"../pages_thumb/059.webp","hd":"../pages_hd/059.webp","t":"源于万新 ， 胜于石新 「 1 0 「 1 ， 主体 ： 至尊王秀岩 ． ACF6509818B · 线 ： 秀石 ． 昆仑黑 ， AKZ6519465B 5 6 一 至尊 ， 诱岩 ELEGANT ROCK• P R E M 旧 M · 窗线 ： 景致 ． 代格调 ． DWPB79090B"},{"src":"../pages/060.webp","thumb":"../pages_thumb/060.webp","hd":"../pages_hd/060.webp","t":"四边磨边 ， 密贴无缝隙 产品采用四边精密磨边工艺 ， 完美地保证了产品的整体平整度 ， 可以实 现密铺贴大块石材的效栗 ， 使塔面整体散发与众不同的大气 、 高端质感 。 一 59"},{"src":"../pages/061.webp","thumb":"../pages_thumb/061.webp","hd":"../pages_hd/061.webp","t":"源于石 ， 胜于万 58 一"},{"src":"../pages/062.webp","thumb":"../pages_thumb/062.webp","hd":"../pages_hd/062.webp","t":"． P RO 金麻 ACF6549254A 6 2 0 × 31 0 × 1 0 · 2 m m ， 6 片 / 箱巧片 / 平方 ， 留缝 8mm ， 23KG / 箱 ． 应用风格 | 简欧 、 新中式 、 现代简约 配套 ， 长角砖 诱岩 PRO MAX ELEGANT ROCK•PRO MAX ' ' 为 0 榨下 ： 00 矿 0 0 丧蛊隔 为 ． 、 “ 0 宀"},{"src":"../pages/063.webp","thumb":"../pages_thumb/063.webp","hd":"../pages_hd/063.webp","t":"源于新 ， 胜于新 ． P RO MAX 帝王白 ACF6509832B 6 20 × 310 × 1 0 · 2 m m ， 6 片 / 箱巧片 / 平方 ， 留缝 8mm ， 23KG / 箱 ． 应用风格 | 筒欧 、 新中式 、 现代简约 配套 ， 长角砖 00 0 的 0-00 0 这 ， ：@只、的 0 生 1200 ℃ 高温烧制 超强柔性 60 一 82 。 燕尾榫 :IP 国家专利 密贴无缝"},{"src":"../pages/064.webp","thumb":"../pages_thumb/064.webp","hd":"../pages_hd/064.webp","t":"． P RO MAX 金星咖 ACF6559587B 6 2 0 × 31 0 × 1 0 · 2 m m ， 6 片 / 箱巧片 / 平方 ， 留缝 8mm ， 23KG / 箱 ， 应用风格 | 简欧 、 新中式 、 现代简约 诱岩 PRO MAX ELEGANT ROCK• PRO MAX · 譙六 一 63"},{"src":"../pages/065.webp","thumb":"../pages_thumb/065.webp","hd":"../pages_hd/065.webp","t":"源于新 ， 胜于新 ． P RO MA × 长白紫 ACF65098 巧 B 6 20 × 31 0 × 1 0 · 2 m m ， 6 片 / 箱巧片 / 平方 ， 留缝 8mm ， 23KG / 箱 ， 应用风格 | 简欧 、 新中式 、 现代简约 的 ． 小 、 0 一 0 1200 ℃ 高温烧制 超强柔性 62 一 82 。 燕尾榫 :IP 国家专利 密贴无缝"},{"src":"../pages/066.webp","thumb":"../pages_thumb/066.webp","hd":"../pages_hd/066.webp","t":"． P R 0 MAX 烟粉红 ACF6559593A · P R O MAX 咖啡棕 ACF6579 ] 09B 诱岩 PRO MAX ELEGANT ROCK• PRO MAX ． P R 0 MAX 墨玉纟录 ACF6520048B 1200 ℃ 高温烧制 ． P R 0 MAX 星岩红 ACF6579122B 82 。 燕尾榫 密贴无缝 超强柔性 国家专利 一 65"},{"src":"../pages/067.webp","thumb":"../pages_thumb/067.webp","hd":"../pages_hd/067.webp","t":"源于石新 ， 胜于石新 ． P R O MAX 芝麻白 ACF6509838A ． P R O MAX 金山麻 ACF6549280A ． P R 0 MAX 江山红 ACF6579088A 620 × 310 × 1 0 ， 2 m m ， 6 片 / 箱 ， 5 片 / 平方 ， 留缝 8mm ， 23KG / 箱 ． 应用风格 | 简欧 、 新中式 、 现代简约 配套 ， 长角砖 ． P R 0 MAX 霞光粉 ACF6579 ] 月 A 还原石材 ， 百年不褪色 岩通过自主研发的国家发明专利技术 ， 逼真呈现天然花岗岩的立体凹凸 纹理质感 ， 还原石材触感肌理 ， 1200 度高温烧制 ， 高密度 ， 吸水率低 ， 经久 耐用 ， 百年不褪色 。 64 一"},{"src":"../pages/068.webp","thumb":"../pages_thumb/068.webp","hd":"../pages_hd/068.webp","t":"． 主体 ： 岩 PROMA × ． 长白紫 ． ACF65098 巧 B 诱岩 PRO MAX ELEGANT ROCK• PRO MAX 、 现一各 搭配 ： 丹霞石 ． 昆仑黑 ． ALYG 四 465D 线 ： 石 · 昆仑黑 · AKZ6519465B 2171 ， 主体 :i 秀岩 PRO MAX ． ACF6509838A ． ACF6520048B 主体搭配 ： 丹霞石 ． ALWG19814D ． ALWG05300B 搭配 ： 劈岩 ． AMNE18900D 一 68"},{"src":"../pages/069.webp","thumb":"../pages_thumb/069.webp","hd":"../pages_hd/069.webp","t":"源于石新 ， 胜于石新 ． 主体 ： 秀岩 PROMAX · 长白紫 ． ACF65098 巧 B 主体岩 PRO MAX•ACF6549254A 搭配 ． 丹霞石 ． 秀丹长白紫 ． ALYG098 巧 D ， 主体 •.i 秀岩 PRO M AX ， ACF6509832B 6 6 一 搭配 ： 秀岩丹霞石 ， 苍山墨 ， ALYG19458D"},{"src":"../pages/070.webp","thumb":"../pages_thumb/070.webp","hd":"../pages_hd/070.webp","t":"― 过黿 000 ． 主体 :i 秀岩 PROMAX•ACF6549254A 搭配 ： 丹霞石 ． ALYG79109D 诱岩 PRO MAX ELEGANT ROCK• PRO MAX 斤中风格 ` · 脚线 ： 岩 PRO MAX•ACF6579109B 0 、 到尹 。 0 00 ， 主体 ： i 秀岩 PROMA × ． 长白紫 ． ACF65098 巧 B 线 ： 秀石昆仑黑 ． AKZ6519465B 搭配 ： 丹霞石 ． ALYG19465D 一 69"},{"src":"../pages/071.webp","thumb":"../pages_thumb/071.webp","hd":"../pages_hd/071.webp","t":"源于石新 ， 胜于石新 · 主体 ：说岩 PLUS · 帝王白 ， ACF65 的 832B 68 一 搭配 ： 秀岩丹霞石 ， ALWG19814D 简欧风格 搭配 ： 新国风 1.0 五行系列 ， 智水 ， 玄武静水系列"},{"src":"../pages/072.webp","thumb":"../pages_thumb/072.webp","hd":"../pages_hd/072.webp","t":"诱岩 PRO MAX ELEGANT ROCK• PRO MAX 广陶 “ 燕尾榫 \" 有什么不一样 ？ 燕尾榫凹 厚度不一样 / 广陶 310mm × 620mm 规格产品的厚度达到了 10 ， 2mm ， 比友商的 6mm · 8mm 厚度史显档次 ， 同时也让 底坯的 “ 燕尾榫 \" 深度达到 2 ． 7mm ， 粘结力 、 咬合力更强 ， 安全更有保障 ！ 理不一样 / 原理不一样 ！ 广陶 “ 燕尾榫 ” 是根据中华古建国粹榫卯工艺中的 “ 燕尾榫 ” 原理 ， 从角度 、 深度和宽度 都经过精密的计算和测试 ， 科学定义了 “ 87 度燕尾榫 ” 的标准 ； 而此次 310 × 620mm 规格以安全系数考量 ， 角度从 87 度升级到 82 度 ， 再创新高定义了 “ 82 度燕尾榫 \" 这一不掉砖基准 ； 古为今用 ， 传承发扬 ！ 结构不一样 / 不同于市面上各式各样的 “ 蜂巢型 ” “ T 型 ” “ 蛛网 ” 等伪 “ 燕尾槽 ” ， 广陶 “ 燕尾榫 ” 在原有专利 “ 燕尾槽 ” 的基础上 ， 根据 310mm × 620mm 规格 ， 对角度 、 深度和宽"},{"src":"../pages/073.webp","thumb":"../pages_thumb/073.webp","hd":"../pages_hd/073.webp","t":"源于石新 ， 胜于石新 ． 主体 ： 岩 PRO MAX•ACF6549254A · 线 ： 秀石 ， 昆仑黑 ． AKZ6519465B 搭配 ： 丹石 ． ALWG59897C 窗线 ： 丹霞石 ． ALWG59810C 、 现代的纟 、 x ． 主体秀岩 PRO MAX• ACF6509838A ． ACF6549254A 70 一 线 ： 秀石 · 昆仑黑 ． AKZ6519465B 搭配 ： 丹霞石 ． ALWG19993B ． A 以 G49771B"},{"src":"../pages/074.webp","thumb":"../pages_thumb/074.webp","hd":"../pages_hd/074.webp","t":"叩 LUS 黄金麻 ACF6149254A · PLUS 咖啡棕 ACF6179 地 98 叩 LUS 金山麻 ACF6149280A •PLUsæ 玉纟录 ACF6120048B 1200 ℃ 高温烧制 82 。 燕尾榫 僉 巒贴无缝 0 超强柔性 诱岩 PLUs ELEGANT ROC K• P [ US 霞光粉 ACF 引 791 门 A 秒 国家专利"},{"src":"../pages/075.webp","thumb":"../pages_thumb/075.webp","hd":"../pages_hd/075.webp","t":"源于石新 ， 胜于石新 ． P LU S 帝王白 ACF6109832B 4 6 0 × 2 3 0 × 1 0 · 2 m m ． 10 片 / 箱四片 / 平方 ． 留缝 8mm ． 20KG / 箱 ， 应用风格 | 简欧 、 新中式 、 现代简约 配套 · 长角砖 72 一 ． P LU S 芝麻白 ACF6 ] 09838A"},{"src":"../pages/076.webp","thumb":"../pages_thumb/076.webp","hd":"../pages_hd/076.webp","t":"， 主体 ：班岩 PLUS ， ACF6109832B ． 主体 •.i 秀岩 PLUS ． ACF6109838A ， 脚线 ： 秀岩 PLUS ， ACF6179109B 搭配 ： 秀岩丹霞石 ， ALYG09838D 搭配 ： 丹霞石 ． ALWG19814D ． ALWG79845B 诱岩 PLUS ELEGANT ROC K• P L US 亠回 简欧风格鞰 一 75"},{"src":"../pages/077.webp","thumb":"../pages_thumb/077.webp","hd":"../pages_hd/077.webp","t":"源于新 ， 胜于新 ． 主体 ： 秀岩 PLUS ． ACF6109838A 74 一 搭配 ： 秀岩丹霞石 ． ALYG09838D"},{"src":"../pages/078.webp","thumb":"../pages_thumb/078.webp","hd":"../pages_hd/078.webp","t":"诱岩 PLUS ELEGANT ROC K• P L US 窗线 ： 景致 ， 现代格调 ， 雅灰 ， DWPB19460B ． 主体 ： 秀岩 PLUS ， ACF6159593A 乁 、 对亻 ， 脚线 ： 秀石 ． 昆仑黑 ， AKZ6519465B lllllllllllllll 皿咀皿皿 ． 主体 ： 秀岩 PLUS ． ACF6179109B ． ACF6109832B · 脚线 ： 秀石 ． 昆仑黑 ． AKZ6519465B 简欧风格 窗线 ： 秀岩丹霞石 ． ALYG09832D ． ALYG79109D 一 77"},{"src":"../pages/079.webp","thumb":"../pages_thumb/079.webp","hd":"../pages_hd/079.webp","t":"源于新 ， 胜于新 ， 主体 ： 秀岩 PLUS ， ACF6149279A ． 主体 ： 秀岩 PLUS ． ACF6149280A 76 一 ， 脚线 ： 岩 PLUS ， ACF6179109B · 脚线 ： i 秀岩 PLUS ． ACF6149279A 窗线 ： 丹霞石 ， ALWG59897C 搭配 ： 丹霞石 ． ALYG49280D ． ALYG49279D"},{"src":"../pages/080.webp","thumb":"../pages_thumb/080.webp","hd":"../pages_hd/080.webp","t":"， 主体 ： 秀岩 ． ACFG09832B · 线 ： 石 · 昆仑黑 ， AKZ6519465B 诱岩 ELEGANTROCK 瓷约风格 搭配 ： 岩丹霞石 ， ALYG09832D 一 79"},{"src":"../pages/081.webp","thumb":"../pages_thumb/081.webp","hd":"../pages_hd/081.webp","t":"源于石新 ， 胜于石新 ． 帝王白 ACFG09832B 长角砖短角砖 ． 66 片 / 箱 ． 41 片 / 平方 ． 留缝 8mm ． 25 ． 5KG / 箱 ， 应用风格 | 简欧 、 新中式 、 现代简约 78 一 @0 “ 0@冒0 《 0 ． 黄金麻 ACFG49254A 1200 ℃ 高温烧制 82 。 燕尾榫 密贴无缝 国家专利"},{"src":"../pages/082.webp","thumb":"../pages_thumb/082.webp","hd":"../pages_hd/082.webp","t":"ROCK 彡仑 ， 9465B ； 体 ' 00000 ' 0"},{"src":"../pages/083.webp","thumb":"../pages_thumb/083.webp","hd":"../pages_hd/083.webp","t":"， 主体 ： 秀岩 ， ACFG09838A 源于石新 ， 胜于石新 引 0 们一一囗过 过总 0 《 以血訊驃@ 搭配 ： 丹霞石 ， ALWG19814D 现代简约风格 裙 ： 岩 PRO M AX ， ACF6520048B l[l 原 ， 瓤后 ． ． -0 到 00 到也 - 的到 0 的 0 到到 0 的过的到 ． 主体 ： 秀岩 ． ACFG49254A ． 搭配 ： 丹霞石 ． ALWG59897C 80 一"},{"src":"../pages/084.webp","thumb":"../pages_thumb/084.webp","hd":"../pages_hd/084.webp","t":"诱岩 M | N | ELEGANT ROCK• MINI 000 一 ， 主体 ： 秀岩 M 《 N 卜 ACF409838A · 搭配 ： 丹石 · ALYG09838D · ALWG59897C · ALXG49771 B ． 主体 ： 秀岩 M | N 卜 ACF479111A 、 搭配 ： 丹霞石 ． ALYG79111D 一 83"},{"src":"../pages/085.webp","thumb":"../pages_thumb/085.webp","hd":"../pages_hd/085.webp","t":"源于石新 ， 胜于石新 ， 硼 N | 帝王白 ACF409832B ． M 丨 N | 金山麻 ACF449280A 1 4 5 × 4 5 × 6 巧 m m ． 25 贴 / 箱 ． 11 贴 / 平方 ． 留缝 5mm ， 应用风格丨简欧 、 新中式 、 现代简约 82 一 ． M | N | 芝麻白 ACF409838A ． M | NI 霞光粉 ACF479111A ． 26KG / 箱 1200 ℃ 高温烧制 82 。 燕尾榫 密贴无缝 国家专利"},{"src":"../pages/086.webp","thumb":"../pages_thumb/086.webp","hd":"../pages_hd/086.webp","t":"简构主义 · 线形之美 D A N X | A R 0 C K 月 BOU 丆 壮阔的丹霞地貌 ， 是大地用亿万年光阴书写的史诗 。 每一次地壳的抬升 ， 每一层矿物的沉积 ， 都是时 光的笔触 ， 在赤壁与赭岩之间 ， 刻下斑斓而恢弘的叙事 。 广陶丹霞石系列 ， 以大地史诗为灵感源头 ， 复刻丹霞地貌的层理与色彩于砖面之上 。 砖体表面呈现真 实的凹凸肌理 ， 光线拂过 ， 漾开深邃而动人的影调 ， 如朝晖浸染峰峦 ， 夕霞沉入岩层 。 它不只是一片砖 ， 更是一幅可构筑的 “ 大地剖面 \" 。 为建筑注入的 ， 是源自岩层的沉稳底气 ， 是历经 亿万年仍不褪色的质朴气度 。 无论是现代极简的立面 ， 还是东方佗寂的院落 ， 丹霞石皆能让塔面承载起一 篇大地故事 。 一日一色彩 ， 一墙一史诗 。 一 85"},{"src":"../pages/087.webp","thumb":"../pages_thumb/087.webp","hd":"../pages_hd/087.webp","t":"“ 造化钟神秀 ， 阴阳割昏晓 。 \" 杜甫 《 望岳 》 84 一 王秀岩丹霞石"},{"src":"../pages/088.webp","thumb":"../pages_thumb/088.webp","hd":"../pages_hd/088.webp","t":"， i 秀丹长白紫 ALYG09815D ， i 秀丹金山麻 ALYG49280D ． 瑪丹江山红 ALYG79088D ． 秀丹霞光粉 ALYG79111D ， 瑪丹金星咖 ALYG59587D ， 瑪丹烟粉红 ALYG59593D ， 瑪丹昆仑黑 ALYG19465D ， 秀丹星岩红 ALYG79122D ， 瑪丹昆仑黑 ALYG19458D ， 瑪丹咖啡棕 ALYG79109D 诱岩 ． 丹霞石 DANXIA ROCK ． 瑪丹芝麻白 ALYG09838D ． 瑪丹墨玉纟录 ALYG20048D 一 87"},{"src":"../pages/089.webp","thumb":"../pages_thumb/089.webp","hd":"../pages_hd/089.webp","t":"的的 1 文 ． 能的 2 0 ^ N × 《 A R 0 C ， 瑪丹帝王白 ALYG09832D ， 瑪丹黄金麻 ALYG49254D ． 至尊白金麻 ALYG09818D ， 至尊芝麻黄 ALYG49240D 长角砖短角砖 ． 46 片 / 箱 ． 46 片 / 平方 ． 留缝 0mm •21.5KG/ 箱 ． 应用风格 | 简欧 、 新中式 、 现代简约 86 一 生 1200 ℃ 高温烧制 82 \" 燕尾榫 僉 贴无缝 :IP 国家专利"},{"src":"../pages/090.webp","thumb":"../pages_thumb/090.webp","hd":"../pages_hd/090.webp","t":"． 极間皓白 ALWG05300B ． 极简摩咖 ALWG59897C ， 极简赤红 ALWG79845B ． 极間茶棕 ALWG59810C 1200 ℃ 高温烧制 ， 简约曜黑 ALXG19814D 82 。 燕尾榫 密贴无缝 丹霞石 DANXIA ROCK ． 間约摩咖 AL × G59897C 国家专利 一 89"},{"src":"../pages/091.webp","thumb":"../pages_thumb/091.webp","hd":"../pages_hd/091.webp","t":"0 ^ N × 《 A R 0 C K ． 极简 ALYG09813C ． 极简曜黑 ALWG19814D 长角砖短角砖 ． 简约皓白 AL × G09958C ． 46 片 / 箱 ． 46 片 / 平方 ． 留缝 0mm •21.5KG/ 箱 ． 应用风格 | 简欧 、 新中式 、 现代简约 88 一"},{"src":"../pages/092.webp","thumb":"../pages_thumb/092.webp","hd":"../pages_hd/092.webp","t":"丹霞石 DANXIA ROCK ， 主体 ： ， 丹霞石 •ALYG09818D 0 ` 朰一 ． 主体 ： ， 丹霞石 ． ALWG05300B · 搭配 ： 诱石 ． 巼仑黑 ， AKZ6519465B · 搭配 ： 国风 1.0 五行系列 · 《 智水 ， 玄武静水系列 》 0 搭配 ： 丹霞石 ． ALWG59897C 20 裙 ： *PRO MA × ． ACF6579109B"},{"src":"../pages/093.webp","thumb":"../pages_thumb/093.webp","hd":"../pages_hd/093.webp","t":""},{"src":"../pages/094.webp","thumb":"../pages_thumb/094.webp","hd":"../pages_hd/094.webp","t":"丹霞石 DANXIA ROCK 0 衊囗 00 山 00 唪 0 0 山@0 ， 主体 ： 星闪玉白色 ． AQAE2509820A ． 搭配 ： 丹霞石 、 AL × G19814D ． 搭配 ： 说石昆仑黑 ， AKZ6519465B 一 93"},{"src":"../pages/095.webp","thumb":"../pages_thumb/095.webp","hd":"../pages_hd/095.webp","t":"0 ^ N × A R 0 C K ， 主体 ： ， 丹霞石 ， AL × G09958C ． 主体 ： 丹霞石 ． AL × G59897C 92 一 ， 搭配 ： 丹霞石 ， AL × G19814D 产凸 、 ． 搭配 ： 丹霞石 、 ALWG598 跹 C"},{"src":"../pages/096.webp","thumb":"../pages_thumb/096.webp","hd":"../pages_hd/096.webp","t":"， 主体 ： 至岩 ， ACF6509818B 丹霞石 DANXIA ROCK 搭配 ： 丹霞石 •ALYG19458D •ALYG09818D 一 95"},{"src":"../pages/097.webp","thumb":"../pages_thumb/097.webp","hd":"../pages_hd/097.webp","t":"0 ^ N × A R 0 C K ， 主体 ： 丹霞石 ， ALWG05300B ． 主体 ： 丹霞石 •ALWG05300B 94 一 ， 搭配 ： 丹霞石 ， ALWG19814D ， 搭配 ： 诱石 ， 苍山墨 ， AKZ6519458C 以 0000 00000 000000000 0 的 000 00 0 0 00 0 以 0 0000000 也也 0 以 亠丬卜亠亠呻 ' 」 · 亠丬卜亠亠丬卜亠 ． 搭配 ： 丹霞石 ． ALWG19814D 丫卜"},{"src":"../pages/098.webp","thumb":"../pages_thumb/098.webp","hd":"../pages_hd/098.webp","t":"， 主体 ： 丹石 ， AL × G09958C 丹霞石 DANXIA ROCK · 搭配 ： 丹石 •ALWG19814D 一 97"},{"src":"../pages/099.webp","thumb":"../pages_thumb/099.webp","hd":"../pages_hd/099.webp","t":"0 ^ N × 《 A R 0 C 区 丨 0 ， 搭配 ： 丹霞石 ， ALWG19814D ． 主体 ： 丹霞石 ， AL × G 的 958C 96 一"},{"src":"../pages/100.webp","thumb":"../pages_thumb/100.webp","hd":"../pages_hd/100.webp","t":"星闪万相 + 一墅一也界 月 B 0 U 丆 诰瀚的宇宙苍穹 ， 似乎珀藏着巨大的能和无尽的神秘 ， 时刻都在启迪着整个世界的探索欲 ， 去探索星球之外的新事物 ， 去探寻广袤的银河星系之美 ； 古今中外 ， 概莫如是 。 广陶别墅外塔砖 ， 以诰瀚星空为始 ， 及宇宙苍穹为界 ， 融大自然奇观之葡米理石为载体 ， 施以创新的 \" 星闪工艺 ' ' 精细研炼 大成 ， 纹有磅礴大气之势 ， 色如诰瀚秘境之邃 ， 质显璀璨银河之耀 ， 视为 \" 星闪万相 \" ， 跃然于砖 ， 光照之下有星星点点闪烁其 中 ， 见微知著 ， 赏心悦目 。 ' ' 星闪万相 \" 系列远观体面 ， 近看惊艳 ， 现代 、 极简 、 简欧 、 新国风 ， ， 一尽收其中 ， 若出其里星闪见万相 ， 一墅一世界 ！"},{"src":"../pages/101.webp","thumb":"../pages_thumb/101.webp","hd":"../pages_hd/101.webp","t":"石之上 ， 星闪万相 98 一 创新工芝 ， 星闪魅力 远呗体面 ， 近看惊艳 灵百搭 ， 星凤范"},{"src":"../pages/102.webp","thumb":"../pages_thumb/102.webp","hd":"../pages_hd/102.webp","t":"． 星闪白 AOA6509825A ． 星闪米黄 AOA6549248A 星闪工艺 82 。 燕尾榫 1200 ℃ 高温烧制 星闪万相 STARFLASH TILE ． 星闪米灰 AQA65194 刀 A 回 ： ， 1 回 回 · 番 扫码了解史多详情"},{"src":"../pages/103.webp","thumb":"../pages_thumb/103.webp","hd":"../pages_hd/103.webp","t":"丷星闪见万相 + 一墅一世界 ． 星玉白 AOA6509816B 6 2 0 × 31 0 × 1 0 · 2 m m ． 6 片 / 箱 ， 5 片 / 平方 ， 留缝 8mm ， 23KG / 箱 ． 应用风格丨简欧 、 新中式 、 现代简约 ] 00 一 ． 星闪月白 AOA6549234B"},{"src":"../pages/104.webp","thumb":"../pages_thumb/104.webp","hd":"../pages_hd/104.webp","t":"星闪万相 STAR FLASH T 比 E 佃一 0 亠凵 ` · 主体 ： 星闪万相 ． AQA6509825A ． 搭配 ： 景致 ． 黄金搭档 ． 窗台板 ． DWA6579090B 窗线 ： 丹霞 ． A [ 一 WG59897C 一 ] 03"},{"src":"../pages/105.webp","thumb":"../pages_thumb/105.webp","hd":"../pages_hd/105.webp","t":"、 ， 星闪见万相 + 一墅一世界 无 一丶 X ． 主体 ： 星闪万相 ． 星玉白 ， AQA6509816B ， 搭配 ： 丹霞石 ， ALYG79122D 过亠 0 线条 ： 丹霞石 ， ALYG79088D 搭配 ： 至尊秀岩 ． ACF6509832B 、 主体 ： 星闪万相 ． AQA6519471A ] 02 一 搭配 ： 秀石 ． 天山翠 ． AKZ6520051C"},{"src":"../pages/106.webp","thumb":"../pages_thumb/106.webp","hd":"../pages_hd/106.webp","t":"· 主体 ： 星闪万相 ， AQA65 的 816B № 塑生 0 · 搭配 ： 秀石 ， 天山翠 ， AKZ6520051C ． 主体 ： 星闪万相 ． AQA6509816B 主体搭配 ： 星闪万相 M | N 卜 AQAE2509819AH 搭配 ： 秀石 ， 天山翠 ． AKZ6520051C 星闪万相 STAR FLASH T 比 E 新中式风格 · 搭配 ： 丹霞石 ， ALWG59897C 一丶 0 妙 ． 秀岩丹霞石 •ALYG20048D 一 ] 05"},{"src":"../pages/107.webp","thumb":"../pages_thumb/107.webp","hd":"../pages_hd/107.webp","t":"、 ， 星闪见万相 + 一墅一世界 ， 主体 ： 星闪万相 ． AQA6509816B ． 主体 ： 星闪万相 ． AQA6549248A ] 04 一 ， 搭配 ： 金砂岩 ， GFZ6549244A 线条 ： 丹霞石 ， A 以 G49771B 0 一 0 一 0 · 脚线 :i 秀岩 RO MAX ． ACF6579109B"},{"src":"../pages/108.webp","thumb":"../pages_thumb/108.webp","hd":"../pages_hd/108.webp","t":"， 主体 ： 星闪万相 M | N 卜 AQAE2509819AH ， 星闪万相 M 丨 N 吓 AQAE2519461A 星闪万相 M | N | STAR FLASH L E ， MINI ． 搭配 ： 丹霞石 ， ALWG19814D 一 ] 07"},{"src":"../pages/109.webp","thumb":"../pages_thumb/109.webp","hd":"../pages_hd/109.webp","t":"丷星闪见万相 + 一墅一世界 ． MIN | 星闪米白 AQAE2509819AH 225 × 25 × 7 · 4mm ， 10 片 / 贴 ， 20 贴 / 箱 ． 14 ， 5 贴 / 平方 ， 应用风格 | 简欧 、 新中式 、 现代简约 ] 06 一 ． M | N | 星闪米黄 AOAE2509822AH · MINI 星闪灰 AQAE2519461A · 留缝 5mm 彐 7 ， 5KG / 箱 扫码了解更多详情 高温烧制"},{"src":"../pages/110.webp","thumb":"../pages_thumb/110.webp","hd":"../pages_hd/110.webp","t":"， 主体 ： 星闪万相 M | N 卜 AQAE2519461A · 主体 ： 星闪万相 M 丨 NI ． AQAE2509820A ， 星闪万相 M | N 小 AQAE2509820A ， 星闪万相 M | N | •AQAE2509822AH 星闪万相 STARFLASH T 比 E 弋怕 ． 搭配 ： 丹霞石 ． ALWG19814D ． 搭配 ： 丹霞石 ． ALWG59897C 一 ] 09"},{"src":"../pages/111.webp","thumb":"../pages_thumb/111.webp","hd":"../pages_hd/111.webp","t":"“ 星闪见万相 + 一墅一世界 ． 主体 ： 星闪万相 M 丨 N 卜 AQAE2509820A ] 08 一 “ 每一旷 ： 昼 · 星闪万相 M 丨 NI · AQAE2509822AH · 搭配 ： 丹霞石 ALWG59897C"},{"src":"../pages/112.webp","thumb":"../pages_thumb/112.webp","hd":"../pages_hd/112.webp","t":"· 主体 ： 星钻 · BMA2579091BH 搭配 ： 秀石 · 昆仑黑 ， AKZ6519465B 星钻 STAR DIAMOND B R ℃ K 搭配 ： 新国风 1.0 五行系列 ， 义金 ， 白虎曜金系列"},{"src":"../pages/113.webp","thumb":"../pages_thumb/113.webp","hd":"../pages_hd/113.webp","t":"星恒久运 · 一砖永流传 星茫工艺 ． 精致谀丽 施工便捷 ． 放心贝占心百搭 ． 时尚家 STAR DIAMOND BRICK ， 星钻黄 BMA2549235AH 225 × 25 × 7 ， 4mm ， 10 片 / 贴 ． 20 贴 / 箱 ， 14 ， 5 贴 / 平方 ． 应用风格 | 简欧 、 新中式 、 现代简约 月 BOU 丆 · 留缝 5mm ， 星钻红 BMA257909 ] BH ， 17 ， 5KG / 箱 扫码了解更多详情 灵感源自星钻的璀璨与坚毅 ， 采用 \" 超细干粒 \" + \" 原色幻变 \" 的星钻工艺 ， 将星辰光芒入每一寸肌理 。 经佣 C 高温 煅烧 ， 质地坚硬 ， 为外墙披上具艺术感与防护力的 \" 钻石皑甲 \" 。 适配新中 、 现代极简等多种建筑冈格 ， 财予墻面如钻石切面般的立体光影效果 ， 让建筑在时光流转中历久新 。"},{"src":"../pages/114.webp","thumb":"../pages_thumb/114.webp","hd":"../pages_hd/114.webp","t":"． 主体 ： 星钻 · BMA2579091BH · 搭配 ： 至尊秀岩 · ACF6549240B 星钻 STAR DIAMOND B R ℃ K · 线 :i 秀石 PRO MAX• 昆仑黑 · AKZ6519465B 现代简约 x 格 ． 主体 ： 星钻庵 BMA2549235AH ． 星闪万相 M 丨 ． AQAE2509820A ． 搭配 ： 奏韵石 ． AUNY198 跹 BH 丹霞石 ． AL × G09958C"},{"src":"../pages/115.webp","thumb":"../pages_thumb/115.webp","hd":"../pages_hd/115.webp","t":"星阽恒欠运 ． 一永侃传 ， 主体 ： 星钻 ， BMA2579091BH 搭配 ： 石 ， 昆仑黑 ， AKZ6519465B 搭配 ： 新国风 1.0 五行系列 ， 义金 ． 白虎曜金系列 氟的囗亠 = 二 ． ： 星钻 ． BMA2549235AH ． 搭配 ： 丹霞石 ． AL × G0995SC ． AL × G19814D"},{"src":"../pages/116.webp","thumb":"../pages_thumb/116.webp","hd":"../pages_hd/116.webp","t":"下产 0400 。 ． 天山翠 AKZ6520051C ． 苍山墨 AKZ6519458C 62 0 × 310 × 1 0 ， 2 m m ， 6 片 / 箱巧片 / 平方 ． 留缝 8mm ． 23KG / 箱 ， 应用风格 | 简欧 、 新中式 、 现代简约 · 昆仑黑 AKZ65 ] 9465B 诱石 扫码了解更多详情 生 1200 ℃ 高温烧制 高硬低吸 ． 保家护墙 82 。 燕尾榫 僉 密贴无缝 口 超强柔性 :IP 国家专利 系出名门 ． 石至名归 锦绣石纹 ． 质色双全 安全设计 ． 不脱不掉 大气体而 ． 大家之选"},{"src":"../pages/117.webp","thumb":"../pages_thumb/117.webp","hd":"../pages_hd/117.webp","t":"绣外慧中 ， 大家之选 ！ “ 诱者 0 如玉美石也 。 广陶 “ 诱石 ” 系列新品 ， 以珍稀名贵石材作为创作 ' 本双纹感 、 花色等多维度精准提炼花岗岩 、 水磨石等多款高度仿真石纹素材 ， 诠释高级外墙砖仿石美学 ， 让稀以之奕无限再生 》 让石纹之美然一新 。 “ 诱石 ” 的设计视野 ， 源于 “ 诱外 ” ： 跳脱传统石材调的朋理 ， 展现出高贵俏丽 、 优精致的魅力 ； 更在于 “ 慧中 ” ： 聚焦 长久耐用 ， 坚硬防渗的工艺技术 、 实现保家护塔的核心价佰 。 每一块 “ 诱石 ” 都含有独特的艺术气 ， 息和出众品质 ， 让住宅和人一样 能够展现出高尚典昶的冈范与气度 。 “ 诱石 ” 系列 ， 已成为更多追求生活品质的高端业主的选择 ， 品特点更是受到不少名门院宅的一致认可 。 诱外懟中 ， 大家之选 ！ “ 诱石 ” 质色双全 、 稳定性强 、 石材色彩纹理更个性多样的的产"},{"src":"../pages/118.webp","thumb":"../pages_thumb/118.webp","hd":"../pages_hd/118.webp","t":"， 主体 ： 石 ， 苍山墨 ， AKZ6520051C ， 主体搭配 ： 秀岩 PRO MAX ， 长白紫 ， ACF65098 巧 B 诱石 X | IJ S H | 搭配 ： 丹霞石 ， ALYG19458D ， 主体 ： 至尊岩 ． ACF6509818B ． 脚线 ： 秀石 ． 昆仑黑 ． AKZ6519465B"},{"src":"../pages/119.webp","thumb":"../pages_thumb/119.webp","hd":"../pages_hd/119.webp","t":"外中 ， 大家之选 ！ 一层主体 ： 石 ． 昆仑黑 ， AKZ6519465B · 主体 ： 丹霞石 ． ALYG09832D · 搭配 ： 丹霞石 ， 昆仑黑 ． ALYG19465D"},{"src":"../pages/120.webp","thumb":"../pages_thumb/120.webp","hd":"../pages_hd/120.webp","t":"千万旺宅 ． 及第之选 地质极物 · 宛自天开 撷取亘古地质馈赠之天然砂岩石 ， 由烈焰之魂催生 ， 以泰山之力成形 ， 宛如天工开物 ， 进化成极物模样 ！ 纯粹简约的 外形特质 ， 匠心隐于纤是之间 ； 糅合高精尖的 “ 极物传神 ” 技艺 ， 聚合 、 裂变 、 重构 、 再生 ， 将复杂匿于简背后 ， 如琢 如磨 ， 为细节质感注入丰沛生命力 ， 极造之物 ， 登造极 。 创新传承 · 质色双全 以历经亿万年冈化 、 水蚀 、 沉积而形成的名贵砂岩一一 “ 黄金砂岩 ” 为设计灵感 ； 采用现代科学生产工艺重构自然壮 阔之美 ， 造就不冈化 、 不褪色 、 无辐射 、 低吸水 、 易清洁 、 硬度高 、 抗压强度高和耐候性强等优异物化性能 ； 以及引领冈 潮的美拉德色系和媲美天然以复刻黄金砂岩独有的神韵和冈采 。 名门旺宅 · 千万之选 “ 石中贵族 ” 是砂岩的天然标签 ， 在西方国家的建筑观念中 ， 没有砂岩的建筑 ， 如同失去了灵魂 。 千百年来 ， 巴罗 浮宫 、 美国白宫 、 美国国会大厦 、 哈佛大学 、 复旦大学笤传世建筑都鉴证了砂岩的华贵魅力 ， 名宅私墅选用更"},{"src":"../pages/121.webp","thumb":"../pages_thumb/121.webp","hd":"../pages_hd/121.webp","t":"神 ， 地质椴扔 ， 宛自天开 形 ． 创新传承 ， 质邑奴全 意 ． Z 门旺宅 ， 干万之选"},{"src":"../pages/122.webp","thumb":"../pages_thumb/122.webp","hd":"../pages_hd/122.webp","t":"金砂岩 GOLDENSANDSTONE"},{"src":"../pages/123.webp","thumb":"../pages_thumb/123.webp","hd":"../pages_hd/123.webp","t":"千万旺宅及第之选 ． 华金砂岩 GFZ6549244A 620 × 31 0 × 1 1 m m ． 6 片 / 箱巧片 / 平方 ． 留缝 8mm ． 23KG / 箱 ． 应用风格 | 简欧 、 新中式 、 现代简约 ] 20 一 ． 流金砂岩 GFZ6549243A 高温烧制"},{"src":"../pages/124.webp","thumb":"../pages_thumb/124.webp","hd":"../pages_hd/124.webp","t":"， 主体 ： 砂岩 ， GFZ6549243A 金砂岩 GOLDENSANDSTONE 式风格 · 脚线 ： 岩 PRO MAX ， ACF6579122B “ 0 到 - 艹 、 现勺风格 ． 主体 ： 砂岩 ． GFZ6549243A 、 搭配 ： 丹霞石 ． AL × G49771B 一 ] 23"},{"src":"../pages/125.webp","thumb":"../pages_thumb/125.webp","hd":"../pages_hd/125.webp","t":"千万旺宅及第之选 二现代简约风格 ． 主体 ： 砂岩 ． GFZ6549243A 搭配 ： 丹霞石 ． ALWG19814D ． 主体 ： 砂岩 ． GFZ6549244A ． 搭配 ： 秀石 ． 天山翠 ． AKZ6520051C ] 22 一 搭配 ： 丹霞石 ． 秀丹墨玉绿 ． ALYG20048D"},{"src":"../pages/126.webp","thumb":"../pages_thumb/126.webp","hd":"../pages_hd/126.webp","t":"至尊珠壁石 ． 红金韵 BEZY79171DH 227 × 60 × 9mm ， 90 片 / 箱 ， 63 片 / 平方 ． 留缝 8mm •21.5KG/ 箱 ． 应用风格 | 中式 、 新中式 、 简欧 、 田园风 、 氵去式 ． 珠壁石 ． 远山如黛 BHZY19508CH 高温烧制 珠壁石 RETRO 凵 T E 一 ] 25"},{"src":"../pages/127.webp","thumb":"../pages_thumb/127.webp","hd":"../pages_hd/127.webp","t":"“ 况此日与月 ， 晓夜东西走 。 珠流璧转无暂停 ， 岂与天地同长久 。 ， 一一宋 ． 文同 《 月斋 》 RETRO TILE 月 BOU 丆 日月流转 ， 璧交辉 ， 广陶于这亘古诗境中寻得灵感 ， 以独创二次布料与高温窑变工艺 ， 凝住釉料在窑火中交 、 层叠 、 凝结的瞬息 。 每一片砖 ， 皆如被时光打磨的玉璧 ， 纹理自然流淌 ， 光影掠过时泛起温河绢光与深浅影调 ， 静默中仿佛有呼吸起 它不执着于一色一面 ， 而在窑变中淬炼出丰富而深厚的质地一一那是火与土写就的诗 ， 是时间沉淀后的谦和与宁谧 。 无论运 用在新中庭院 、 现代简约立面 ， 还是艺术轻奢空间 ， 珠壁石都以一砖一纹 ， 为建筑披上一层可触摸 、 可收过的光阴印记 。 百搭 × 古今交辉 上古之 × 月美 ] 24 一 独工芝 × 壑洞纹理 烟中窑变 × 霜化质感"},{"src":"../pages/128.webp","thumb":"../pages_thumb/128.webp","hd":"../pages_hd/128.webp","t":"lllllllll ． 主体秀岩 PROMAX ． ACF6509832B ． 搭配 ： 至尊珠壁石 ． BEZY79171DH 珠壁石 RETRO 凵 T E 冂代 | 搭配 ： 丹霞石 ． ALWG59810C ， 主体 ： 岩 PROMA × ． ACF6509832B ， 搭配 ： 至尊珠壁石 ， BEZY79171DH 搭配秀岩 PRO MAX•ACF6579109B 一 ] 27"},{"src":"../pages/129.webp","thumb":"../pages_thumb/129.webp","hd":"../pages_hd/129.webp","t":"RETRO TILE ． 主体 ： 珠壁石 ． BHZY19508CH ] 26 一 · 搭配 ： 丹霞石 ． ALWG19814D"},{"src":"../pages/130.webp","thumb":"../pages_thumb/130.webp","hd":"../pages_hd/130.webp","t":"． 秦韵幻影 AUNY79197CH ， 秦韵丹青 AUNY79208CH ． 秦韵雅灰 AUNY19810BH 配套 ， 短角砖 ． 81 片 / 箱 ． 63 片 / 平方 ． 留缝 8mm •21.5KG/ 箱 ， 应用风格 | 中式 、 新中式 、 简欧 、 田园风 、 法式 1200 ℃ 高温烧制 82 。 燕尾榫 秦韵石 ANCIENT-QIN TILE 国家专利 一 ] 2 9"},{"src":"../pages/131.webp","thumb":"../pages_thumb/131.webp","hd":"../pages_hd/131.webp","t":"“ 秦时明月汉时关 ， 万里长城砖石间 。 \" 化自唐 ． 王昌龄 《 出塞 》 ABKENT ． ON TLE 三朝凤舀 × 砖石之谀 月 BOU 丆 干混工芝 × 肌理如刻 远呗浑厚 × 近看有 古今融 × 凤万 友秦砖的规整浑厚 、 唐砖的磅礴活力 ， 到青砖的淡坚沉一一广陶秦韵石将三朝冈骨凝于一身 ， 以现代干混朋理工艺重塑砖 石之魂 。 砖面通过干混工艺形成深浅有致的立体肌理 ， 在光影流转间展露出沉稳而富有层次的呼吸感 ； 无论是新中院落 、 古典欧 冈 ， 还是现代极简建筑 ， 它皆能为建筑立面注入源自时间 、 归于沉稳的底气 。 秦时冈骨 ， 今世为石 。 一砖载三朝 ， 一墻承万象 。 ] 28 一"},{"src":"../pages/132.webp","thumb":"../pages_thumb/132.webp","hd":"../pages_hd/132.webp","t":"亠 00 ． 主体 ： 秦韵石 ． AUNY79197CH 秦韵石 ANCIENT-QIN TILE 简约 x · 搭配 ： 岩 PRO MAX•ACF6509832B ， 主体 ： 秦韵石 ． AUNY19810BH ， 脚线 ： 劈岩 ． AMNE18900D 柱子 ： 丹霞石 ． AL × G09958C ， AL × G19814D"},{"src":"../pages/133.webp","thumb":"../pages_thumb/133.webp","hd":"../pages_hd/133.webp","t":""},{"src":"../pages/134.webp","thumb":"../pages_thumb/134.webp","hd":"../pages_hd/134.webp","t":"' 主体 ： 戈砂影 ． AOZ879620CH 龙壁石小蟛 GOBI-SAND TILE 笥约冈 、 ． 主体 ： 瑪岩 ， ALXG09958c ． 主体 ： 戈砂影 OZ879620CH · 主体 :iS#PRO MAX ， ACF6509838A 一 733"},{"src":"../pages/135.webp","thumb":"../pages_thumb/135.webp","hd":"../pages_hd/135.webp","t":"戈壁凤砂 ， 自然魅影 ． 大漠丹砂 AOZ879620CH 配套 · 短角砖 四 0 片 / 箱 ， 60 片 / 平方 ． 留缝 8mm 刁 IKG / 箱 ． 应用风格 | 新中式 、 简欧 、 田园风 、 法式 戈壁之上 × 砂影之 干混工芝 × 程控邑髟 ， 大漠飞沙 AOZ879204CH 高温烧制 远呗苍茫 × 近看有砺 系配套 × 凤无界 灵感取自苍茫龙壁与亿万年冈蚀的砂岩朋理 。 广陶采用 “ 干混工艺 ” 搭配自主研发的程控色彩系统 ， 在砖面再现冈沙打磨的粗粝层 次与明暗交叠的光影叙事 。 砖体表面不止于砂粒般的触感 ， 更在光线流转间展露出龙壁的深邃与坚毅 。 无论是现代极简的别墅立面 ， 还是求天然语境的公共 建筑 ， 龙壁砂影皆能为空间注一种源自大地 、 历经冈沙的沉着气韵 。 冈塑其形 ， 光其魂 。 一砖一龙壁 ， 一面一苍穹 。 ] 32 一"},{"src":"../pages/136.webp","thumb":"../pages_thumb/136.webp","hd":"../pages_hd/136.webp","t":"． 主体 ： 生砂砖 ． A 」 ZY79187CH ． 线 ： 劈岩 ． AMNE59869C 磨砂砖 FROSTED T 比 E ， 主体 ： 生砂砖 ， A 」 旮 19655CH 窗线 ： 丹霞石 ． ALWG05300B 一 ] 35"},{"src":"../pages/137.webp","thumb":"../pages_thumb/137.webp","hd":"../pages_hd/137.webp","t":"． 丹青幻影 AJZY79187CH ． 银灰幻影 AJZY19655CH 配套 ， 短角砖 ． 105 片 / 箱 ． 63 片 / 平方 ． 留缝 8mm ， 23KG / 箱 高温烧制 ， 应用风格 | 中式 、 新中式 、 简欧 、 田园风 、 氵去式 月 BOU 丆 灵感根植于中国古村落的旧砖与红砖 ， 广陶深入多地采集岁月样本 ， 以 “ 仿古朋理工艺 \" 还原砖体温的色泽 、 自然的纹理 与真实的砂粒触感 。 每一片砖皆如从时光中走来 ， 表面带着手工质感的旧惹与温和色调 ， 在光与影的轻抚下 ， 静诉着生长过的温度与故事 。 不仅 复现了旧砖的质朴气韵 ， 更以现代工艺的予其更强耐久与表现力 。 让建筑不再只是建筑 ， 而成为一座可触摸的 、 沉淀了时光的村落记忆 。 一砖一时光 ， 一面一故乡 。 柯之上 × 光之忆 ] 34 一 仿古工芝 × 肌理如旧 远呗质朴 × 近触有温 性能可靠 × 凤融涌"},{"src":"../pages/138.webp","thumb":"../pages_thumb/138.webp","hd":"../pages_hd/138.webp","t":"， 主体 ： 丹 ， B | A879120CH · 线 ： 丹的 ， ALYG 的 832D 丹青石 DAN-QING B R ℃ K 二过 ． 搭配 ： 诱 %PRO MAX ， ACF6509832B ， 主体 ： 丹石 ． B | A879120CH ， 搭配 ： 丹霞石 ． ALYG 的 832D 线 ： 岩 PROMA × ． ACF6579122B 一 ] 37"},{"src":"../pages/139.webp","thumb":"../pages_thumb/139.webp","hd":"../pages_hd/139.webp","t":"． 90 片 / 箱 ． 59 ． 3 片 / 平方 ． 留缝 8mm ． 20 ． 5KG / 箱 ， 应用风格 | 中式 、 新中式 、 简欧 、 田园风 、 法式 月 BOU 丆 丹叾之上 × 书画之 菲线性施 × 东方肌理 0 ． 丹青红 引 A879120CH 240 × 60 × 8 ， 3mm 红砖院落青山里一望参差画不如 远呗如卷 × 近触有 高温烧制 结榈为基 × 历久恒新 9 才 “ 丹青 ” 自古是东方画魂的凝铸 ， 广陶以砖为纸 、 釉为茎 ， 将书画中朱砂的沉着与青綢的温 ， 经高温窑火凝炼于砖面 。 砖体朋理如笔触流转 ， 色泽历久不渝 ， 触感温似展卷 。 它不仅是一片砖 ， 更是一幅可砌筑的立体画 、 一首可触摸的东方诗 。 让建筑在丹青不语中 ， 沉淀出属于东方的恒久与静好 。 一砖如画 ， 一塔成诗 。 ] 3 6 一"},{"src":"../pages/140.webp","thumb":"../pages_thumb/140.webp","hd":"../pages_hd/140.webp","t":"的圇 0 ， 主体 ： 仿劈开 ， ASK879 跹 OEH 一层主体 :i%%PRO MAX ， ACF6509832B 仿劈开 ARTIFIC L SP 凵 T T E 搭配 ： 丹的石 ， ALYG09832D ． 主体 ： 仿劈开 ． ASK809879C ． ASK819650BH “ 线 ： 劈岩 ． AMNE18900D 搭配 ： 丹霞石 ． ALWG05300B 一 ] 3 9"},{"src":"../pages/141.webp","thumb":"../pages_thumb/141.webp","hd":"../pages_hd/141.webp","t":"自然造化开天劈地 SP 凵 T—SIMI 凵 E TILES ， 晚霞红 ASK879100EH 配套 · 短角砖 ． 120 片 / 箱 ， 63 片 / 平方 ． 留缝 5mm ． 25KG / 箱 ， 应用风格 | 中式 、 新中式 、 筒欧 、 田园风 、 氵去式 月 BOU 丆 ． 夜色灰 ASK819650BH 灵感源自天然岩石被自然之力 “ 劈开 ” 的粗粝瞬间 。 广陶以此诗境为魂 ， 将岩石断面的生动与力员 ， 凝练于规整的现代砖 体之中 。 砖面复现手工劈凿殷的立体肌理 ， 深浅交错的釉色如岩石新生 ， 在光线下展露原生张力与呼吸层次 。 它不仅承袭了天 然石材的质朴神韵 ， 更以稳定的现代性能 ， 为建筑外立面奠定坚实肌理 。 无论是追寻自然主又的中芄庭院 、 田园冈格 ， 还是崇尚极简的现代建筑 ， 仿劈开砖皆能为其披上一袭富有生命力的 “ 原生 皮朕 ” ， 让建筑重茯大地的呼吸与质感 。 一砖一断面 ， 一墙一自以 岩主之上 × 劈裂之美 ] 38 一 干混工芝 × 片片不同 远呗相犷 × 近触温润 性能如岩 × 百搭威景"},{"src":"../pages/142.webp","thumb":"../pages_thumb/142.webp","hd":"../pages_hd/142.webp","t":"， 主体 ： 霞诨岩 ， AMT079330DH · 线 ： ． 昆仑黑 ， AKZ6519465B 霞辉岩 ROCC IA DEL FUMO T 比 E 旧欧风格 窗线 ： 丹霞石 ， ALYG49254D ． 主体 ： 岩 ． AMT079330DH · 主体 ：试岩 PRO MA × ． ACF6509832B 线 ： 说石 ． 昆仑黑 ． AKZ6519465B"},{"src":"../pages/143.webp","thumb":"../pages_thumb/143.webp","hd":"../pages_hd/143.webp","t":"山冖宀 · 霞辉红 AMT079330DH 2 5 0 × 4 0 × 1 3 m m ． 80 片 / 箱 ， 80 片 / 平方 ， 留缝 8mm ． 23 ． 5KG / 箱 ， 应用风格 | 中式 、 新中式 、 简欧 、 田园风 、 法式 月 BOU 丆 灵感源自日落时分 ， 天边那一抹转瞬即逝的温柔霞光 。 广陶以精研工艺与材质 ， 将这份来自天际的馈赠 ， 凝固于纤薄而坚实的 砖体之上 。 砖面呈现出霞辉红独有的暖调光泽 ， 细中藏层次 ， 如被夕阳浸染的云层 。 它不仅复刻了霞光的色彩 ， 更捕捉了其柔和 、 静 谧充满感染力的氛围 。 无论是新中苴的庭院围墙 、 简欧冈格的建筑立面 ， 还是田园冈致的空间点缀 ， 霞辉岩皆能为墙面披上一层温而浪漫的滤鏡 ， 于朝夕之间 ， 静静叙述光阴的故事 。 一砖一霞色 ， 一墙一朝夕 。 的光之上 × 天际之 干混工芝 × 纤薄如绢 远呗温润 × 近触流光 性能恒久 × 凤无界 ] 40 一"},{"src":"../pages/144.webp","thumb":"../pages_thumb/144.webp","hd":"../pages_hd/144.webp","t":"景致 ． 点金窗线 LANDSCAPESERIES 高精度模具一体成型 ， 线条转角过渡自然流畅 ， 复刻石材肌理 ， 还天然石材质感 。 坯体结构致密 ， 性能更加稳定 ， 不开裂 、 不藏污 、 不褪色 ， 外塔持久如新 。 高瓷化坯体 ， 吸水率更低 ， 抗污耐候 ， 呈现逼真自然的石材质感 。 一 ] 43"},{"src":"../pages/145.webp","thumb":"../pages_thumb/145.webp","hd":"../pages_hd/145.webp","t":"最美的景致 · 是和谐共筑 简欧冈情 ， 杀丿窗套线灵感源自于欧洲古典与现代浸计的融命 。 谩计师保留欧洲古典艺术优与苤蓦的同卦 注入 ． = 约而不失格调的谩计理念 ， 打造出既興古典韵味又不失现代感 、 \" 简欧冈情 \" 窗线 。 ] 42 一"},{"src":"../pages/146.webp","thumb":"../pages_thumb/146.webp","hd":"../pages_hd/146.webp","t":"景致 ． 点金窗线 LANDSCAPESERIES · 咖啡棕 ． 帝王白 DCUA09832B 简欧风情 ． 芝麻白 DCUA09838A ． 霞光粉 DCUA79111A ． 黄金麻 DCUA49280A 600 × 1 50 × 24mm ， 7 片 / 箱 ． 留缝 0mm ． 20KG / 箱 ． 应用风格 | 新中式 、 简欧 、 中式 DCUA79109B 王秀岩系列 ， 同色系搭配 一 ] 45"},{"src":"../pages/147.webp","thumb":"../pages_thumb/147.webp","hd":"../pages_hd/147.webp","t":"点金 · 窗綫日 简欧风尚 600 × 1 50 × 24mm ． 4 片 / 箱 ． 留缝 0mm •11.8KG/ 箱 ． 应用风格 | 新中式 、 简欧 、 中式 ] 44 一 ， 芝麻白 DaA09838A · 咖啡棕 DaA79109B"},{"src":"../pages/148.webp","thumb":"../pages_thumb/148.webp","hd":"../pages_hd/148.webp","t":"建筑之美 ， 贵在搭配和谐 。 构筑和谐雅致的人居景致 。 黄金搭档系列线条 ， 一凹一凸 、 一方一圆之间 ， 不同形状任选组合 ， 适配多样别墅设计 ， 景致 ． 黄金搭档 LANDSCAPESERIES 一 ] 47"},{"src":"../pages/149.webp","thumb":"../pages_thumb/149.webp","hd":"../pages_hd/149.webp","t":"尸 ／ ． 00 云 5 / ． / 7 尸 筷 “ 0 ． 、 ， ， 荪 、 ' 总 ， 、 以幞 · 告在搭配和谐 ] 46 一"},{"src":"../pages/150.webp","thumb":"../pages_thumb/150.webp","hd":"../pages_hd/150.webp","t":"景致 ． 黄金搭档 LANDSCAPESERIES ， 圆线芝麻白 （ 大 ） DCYD09838A ． 方线芝麻白 （ 大 ） DCTD09838A ， 圆线黄金麻 （ 大 ） DCYD49280A ． 圆线霞光粉 （ 大 ） DCYD79111A · 圆线咖啡棕 （ 大 ） DCYD79109B ， 方线咖啡棕 （ 大 ） DCTD79109B ， 圆线芝麻白 （ 小 ） DCYC09838A · 圆线黄金麻 （ 小 ） DCYC49280A ， 圆线霞光粉 （ 小 ） DCYC79111A 600 × 75 × 25mm ， 8 片 / 箱 ， 留缝 0mm 彐 2 ， 4KG / 箱 600 × 50 × 20mm 过 2 片 / 箱 ， 留缝 0mm 0 ， 6KG / 箱 ， 方线黄金麻 （ 大 ） DCTD49280A ， 方线霞光粉 （ 大 ） DCTD79111A · 方线芝麻白 （ 小 ） DCTC09838A 、 方线黄金麻 （ 小 ） DCTC49280A · 方线霞光粉 （ 小 ） DCTC79111A · 圆线咖啡棕 （ 小 ） DCYC79109B · 方"},{"src":"../pages/151.webp","thumb":"../pages_thumb/151.webp","hd":"../pages_hd/151.webp","t":"景致 ． 外圆弧芝麻白 （ 大 ） ． 直角方芝麻白 （ 大 ） DCGD09838A DCZD09838A · 外圆弧咖啡棕 （ 大 ） DCGD79109B 9 才 ， 圆直角芝麻白 （ 大 ） DCHD09838A ， 6 片 / 箱 600 × 75 × 25mm ， 留缝 0mrn 彐 1.5 / 13 ． 6 / 14 ． 7 / 9 ． 8KG / 箱 ， 直角方咖啡棕 （ 大 ） DCZD79109B ， 圆直角咖啡棕 （ 大 ） DCHD79109B ． 内圆弧芝麻白 （ 大 ） DCFD09838A · 内圆弧咖啡棕 （ 大 ） DCFD79109B · 6 片 / 箱 600 × 75 × 25mm ， 留缝 0mm ， 1L5 / 13 ． 6 / 14 ． 7 / 9 ． 8KG / 箱 · 内圆弧芝麻白 （ 小 ） DCFC09838A 600 × 50 × 20mm ， 8 片 / 箱 ． 留缝 0mm · 8 ． 3KG / 箱 ， 内圆弧咖啡棕 （ 小 ） DCFC79109B 600 × 50 × 20mm ， 8 片 / 箱 ， 留缝 0mm •8"},{"src":"../pages/152.webp","thumb":"../pages_thumb/152.webp","hd":"../pages_hd/152.webp","t":""},{"src":"../pages/153.webp","thumb":"../pages_thumb/153.webp","hd":"../pages_hd/153.webp","t":"0 《 00 · 主体秀岩 PRO MAX ， ACF6509838A 景致 ， 点金窗线 LANDSCAPE S E R 正 S · 窗线 ： 景致 ， 简欧风 ， DCUA09838A 窗线搭配 ： 景致 ， 黄金搭档 ， DCTD09838A ． 主体 ： 至尊秀岩 ． ACF6549240B · 窗线 ： 景致 ． 简欧风情 ． DCUA79109B"},{"src":"../pages/154.webp","thumb":"../pages_thumb/154.webp","hd":"../pages_hd/154.webp","t":"一 ] 53"},{"src":"../pages/155.webp","thumb":"../pages_thumb/155.webp","hd":"../pages_hd/155.webp","t":"， 主体岩 PRO MAX• ACF6509838A ． 主体 ： 至尊秀岩 ． ACF65 的 8 还 B 巧 2 一 · 窗线 ： 景致 ， 简欧风情 ， DCUA09838A 窗线搭配 ： 景致 ， 黄金搭档 ， DCTD09838A · 窗线 ： 景致 ． 简欧风情 ． DCUA09838A• DCUA79109B"},{"src":"../pages/156.webp","thumb":"../pages_thumb/156.webp","hd":"../pages_hd/156.webp","t":"， 主体 •.i 秀岩 PRO MAX ， ACF65 的 838A · 窗线 ： 景致 ， 简欧风情 · DCUA09838A ． 主体 ： 至尊秀岩 ． ACF6549240B 景致 ， 点金窗线 LANDSCAPESERIES 窗线搭配 ： 景致 ， 黄金搭档 ， DCTD09838A · 窗线 ： 景致 ． 简欧风情 ． DCUA79109B 一巧 5"},{"src":"../pages/157.webp","thumb":"../pages_thumb/157.webp","hd":"../pages_hd/157.webp","t":"] 5 4 一"},{"src":"../pages/158.webp","thumb":"../pages_thumb/158.webp","hd":"../pages_hd/158.webp","t":"韬雕模具 ， 质感还原 高密稳定 ． 性能卓趣 ． 主体 ： 丹霞石 ． ALYG49280D 低趿朩率 ， 瓷质石感 ． 窗线 ： 景致 ． 简欧风情 ． DCUA49280A 一 ] 57"},{"src":"../pages/159.webp","thumb":"../pages_thumb/159.webp","hd":"../pages_hd/159.webp","t":"， 主体岩 PRO MAX• ACF6509838A ． 主体 ： 至尊秀岩 ． ACF65 的 8 还 B 巧 6 一 ， 窗线 ： 景致 ， 简欧风情 ， DCUA09838A 窗线搭配 ： 景致 ， 黄金搭档 ， DCTD09838A · 窗线 ： 景致 ． 简欧风情 ． DCUA09838A• DCUA79109B"},{"src":"../pages/160.webp","thumb":"../pages_thumb/160.webp","hd":"../pages_hd/160.webp","t":"现代轻奢 600 × 1 50 × 24mm ， 4 片 / 箱 ， 留缝 0mm 彐 4 ， 3KG / 箱 ， 应用风格 | 现代简约 、 新中式 、 简欧 、 中式 现代格调 700 × 1 50 × 20mm ． 6 片 / 箱 ． 留缝 0mm ． 20 ． 6KG / 箱 ． 应用风格丨新中式 、 简欧 、 中式 ． 简白 DWPB09817B ． 雅灰 DWJA19460B ． 星咖 DWPB79090B 景致 ， 点金窗线 LANDSCAPESERIES ． 星咖 DWJA79090B ． 雅灰 DWP 田 9460B 一 ] 5 9"},{"src":"../pages/161.webp","thumb":"../pages_thumb/161.webp","hd":"../pages_hd/161.webp","t":"景致 月 BOU 丆 点金 · 窗日 现代格调 ． 系列 线 彩的和谐统一 ， 曰吕 现代生活方的到见 ] 5 加直 种日 体现见代设计的精 。 我们以 ' 代格调 \" 为核心 ， 追求线条的简洁流畅与色 目不失温馨的居氛围 。 这不仅馇了产品的现代感 ， 更传递了我们对"},{"src":"../pages/162.webp","thumb":"../pages_thumb/162.webp","hd":"../pages_hd/162.webp","t":"， 圆线間白 （ 大 ） DWYD09817B ． 圆线星咖 （ 大 ） DWYD79090B 600 × 75 × 25mm ． 圆线雅灰 （ 大 ） DWYD19460B ， 圆线尚白 （ 小 ） DWYC09817B 景致 ． 黄金搭档 LANDSCAPESERIES ， 圆线雅灰 （ 小 ） ， 圆线星咖 （ 小 ） DWYC79090B DWYC19460B 600 × 50 × 20mm ， 8 片 / 箱 ， 留缝 0mm ， 12 ， 4KG / 箱 ， 12 片 / 箱 ， 留缝 0mm ， 10 ， 6KG / 箱 ． 方线简白 （ 大 ） DWTD09817B ， 方线星咖 （ 大 ） DWTD790908 600 × 75 × 25mm ， 方线雅灰 （ 大 ） DWTD19460B ， 方线简白 （ 小 ） DWTC09817B ， 方线星咖 （ 小 ） DWTC79090B 600 × 50 × 20mm ， 方线雅灰 （ 小 ） DWTC19460B ． 8 片 / 箱 ． 留缝 0mm 刂 2 ． 4KG / 箱 过 2 片 / 箱 ． 留缝 0mm ·"},{"src":"../pages/163.webp","thumb":"../pages_thumb/163.webp","hd":"../pages_hd/163.webp","t":"尸 ／ 00 。 跹尸生 / ． / 7 尸 一一最美的景致 ， 是和谐共筑 月 BOU 丆 黄金搭档产品无论双花色纹理 ， 或规格应用上 ， 与诱岩 、 景致 ， 简欧冈情 / 现代格调一致 ， 均可通配 ， 可实现自由随心组 台应用 ， 各种冈格轻松驾驭 。 采用广陶原创 ' ' 82 度燕尾榫 ' 纹谩计 ， 不脱不掉 ， 经久耐用 ； 同时具有高密度 、 防污好 、 不返碱 、 历久弥新等特占 ] 60 一"},{"src":"../pages/164.webp","thumb":"../pages_thumb/164.webp","hd":"../pages_hd/164.webp","t":"， 主体 ： 至尊秀岩 ， ACF6549240B ， 主体 :i 秀岩 PRO MA × ． ACF6509838A 景致 ， 点金窗线 LANDSCAPESERIES ， 窗线 ： 景致 ， 现代格调 ， DWPB09817B ， 简白 窗线 ： 景致 ． 代格调 ． DWPB19460B ． 雅灰 一 ] 63"},{"src":"../pages/165.webp","thumb":"../pages_thumb/165.webp","hd":"../pages_hd/165.webp","t":"一廊一一灬 00 《 00 “ 0 寸然严 ． 地 00 ； # 短 ． ． 主体 ： 至秀岩 ． ACF6549240B ] 62 一 ． 窗线 ： 景致 ． 现代格调 ． DWPB79090B ． 星咖"},{"src":"../pages/166.webp","thumb":"../pages_thumb/166.webp","hd":"../pages_hd/166.webp","t":"， 主体 ： 至秀岩 ， ACF6549240B ． 主体 :i 秀岩 PRO MA × ． ACF6509838A 景致 ， 黄金搭档 LANDSCAPE SERIES ， 窗线 ： 景致 ， 现代格调 ， DWPB09817B ． 简白 窗线 ： 景致 ． 现代格调 ． DWPB19460B ． 雅灰 一 ] 65"},{"src":"../pages/167.webp","thumb":"../pages_thumb/167.webp","hd":"../pages_hd/167.webp","t":"IIIITIIIIIIIILIII 《 llllllll lllllllllllllllii 64 一"},{"src":"../pages/168.webp","thumb":"../pages_thumb/168.webp","hd":"../pages_hd/168.webp","t":"景致 · 顺水归堂 （ 滴水线 ） 诱岩系列 · 同色系搭配 ， 芝麻白 ， 滴水线 DC × A09838A 现代格调 ， 同色系搭配 ， 咖啡棕 ， 滴水线 DCXA79109B LANDSCAPE S E R S ， 星咖 ， 窗台板 DW × A79090B 600 × 1 50 × 20mm ， 4 片 / 箱 ， 留缝 0mm ． 14 ， 7KG / 箱 ． 应用风格 | 窗台板 、 女几墙 、 围墙滴水线等 ， 雅灰 ， 窗台板 DWXA19460B 1200 ℃ 高温烧制 8 丆燕尾榫 国家专利 灵感源自中古建筑排水工艺 。 传统宅院檐角自有排水巧思 ， 让雨水有序落下 ， 避免漫蚀塔体 ， 兼顾东 方智慧与现代建筑实用需求 。 水为财 ， 顺势而归 。 雨水沼滴水线有序排离墙面 ， 护墙体长久完好 ； 寓意家宅 顺遂 ， 福气 、 财禄顺势归于堂中 。 建房筑家 ， 护宅彦藏好运 。 一 ] 67"},{"src":"../pages/169.webp","thumb":"../pages_thumb/169.webp","hd":"../pages_hd/169.webp","t":"古建美学 × 现代适配 ] 6 6 一 断水导流 × 阻渗防污 一体精工 × 和谐统一 规格适配 × 施工省心 顺水引流 ， 护宅无忧 配件 ， 滴水线"},{"src":"../pages/170.webp","thumb":"../pages_thumb/170.webp","hd":"../pages_hd/170.webp","t":"景致 · 顺水归堂 （ 滴水线 ） LANDSCAPESERIES ． 主体 ： 至岩 ， ACF6549240B 、 窗线 ： 景致 ． 现代格调 · DWPB09817B ． 简白 ， 主体 :i 秀岩 PRO MA × ， ACF6509838A 窗线 ： 景致 ． 现代格调 ， DWPB19460B ， 雅灰 一 ] 6 9"},{"src":"../pages/171.webp","thumb":"../pages_thumb/171.webp","hd":"../pages_hd/171.webp","t":"顺水归堂 配件 ， 滴水线 ． 主体 ： 至秀岩 ， ACF6549240B 00 孬艹种艹应鰻 ， 主体 :i 秀岩 PRO MA × ． ACF6509838A 、 窗线 ： 景致 ． 现代格调 · DWPB09817B ． 简白 窗线 ： 景致 ． 现代格调 ， DWPB19460B ， 雅灰 ] 68 一"},{"src":"../pages/172.webp","thumb":"../pages_thumb/172.webp","hd":"../pages_hd/172.webp","t":"景致 ． 黄金搭档 （ 窗台板 ） ， 主体 ： 至尊秀岩 ， ACF6509818B ． 主体 ： 至尊秀岩 ． ACF6509818B 窗线 ： 景致 ， 现代格调 ． DWPB19460B LANDSCAPESERIES 窗线 ： 景致 ， 现代格调 ， DWPB19460B ， 窗台板 ： 景致 ． 黄金搭档 ． DWA6519460B"},{"src":"../pages/173.webp","thumb":"../pages_thumb/173.webp","hd":"../pages_hd/173.webp","t":"， 简白 ． 窗台板 DWA6509817B 6 2 0 × 31 0 × 1 0 · 2 m m ． 6 片 / 箱 ． 留缝 8mm •21.6KG/ 箱 ． 应用风格 | 窗台板 、 墙裙等 高温烧制 ] 70 一 ， 星咖 ． 窗台板 DWA6579090B ， 雅灰 ． 窗台板 DWA6519460B 现代格调 · 同色系搭配"},{"src":"../pages/174.webp","thumb":"../pages_thumb/174.webp","hd":"../pages_hd/174.webp","t":"2 9 0 × 1 0 0 m m ， 红色如意云 YCF05B601B ， 红色回形纹 YCB05A609B · 白色 W 形纹 YFJ05A068B 2 5 0 × 4 0 m m ． 黑金双叶 YFH03B357D ． 应用风格 | 新中式 、 简欧 、 中式 ， 红金虎符长纹 YCE05B602B ， 灰色回形纹 YCB05C112C ． 应用风格 | 新中式 、 简欧 、 中式 长青系列 DECORATIVE TILE 0 、 0 0 ， 咖色宝相花纹 YFA05A517B ， 咖色万字纹 YCC05A109B ． 红金双龙戏珠 YCS05B634DH ． 绛红金属轴圆点 YFB03B686D 全系产品搭配 一 ] 73"},{"src":"../pages/175.webp","thumb":"../pages_thumb/175.webp","hd":"../pages_hd/175.webp","t":"立 t 俨吊 月 BOU 丆 源于对建筑立面系统性 、 延展性美学的深度思考 ， 广陶构建出以 “ 百搭 ” 为核心的开放苴谩计语言系统 。 这不仅是一个 产品系列 ， 更是一套面向未来的立面构成逻辑 。 通过与 “ 诱岩 ” “ 景致 ” 等品牌系列在花色 、 纹理 、 规格上的自由通配与灵活组合 ， 点金系列为建筑立面提供了一砖贯 通多种冈格的可能 。 它让建筑在严谨的工艺与结构之上 ， 得以生长出无限 、 轻盈充满诗意的影木 / 烈 、 0 一点成金 ， 百搭成境 。 它是系统的解决方案 ， 更是创造力的无界载体 。 没讠十之上 × 百搭哲学 ] 72 一 系纭榈建 × 自由配 一砖弓凤 × 无限场景 品质为基 × 定制赋能"},{"src":"../pages/176.webp","thumb":"../pages_thumb/176.webp","hd":"../pages_hd/176.webp","t":"300 × 300mm ． 年年有鱼 QGZllA699AH 300 × 300mm · 6 片 / 套 / 箱 ， 应用风格 | 新中式 、 简欧 、 中式 ， 应用风格 | 新中式 、 简欧 、 中式 ． 迎客松 QGTllA362DH QGWllD340D 1200 ℃ 高温烧制 礼献系列 DECORATIVE TILE ， 草木欣荣 QGVllB183D 82 。 燕尾榫 国家专利 一 ] 75"},{"src":"../pages/177.webp","thumb":"../pages_thumb/177.webp","hd":"../pages_hd/177.webp","t":"立 tlJF 吊偵钔日 405 × 202mm ． 深灰色回形纹 Y ℃ 21AA142B 1 5 0 × 1 5 0 m m ． 应用风格 | 新中式 、 筒欧 、 中式 ， 咖色回形纹 Y ℃ 21A520C ． 应用风格 | 新中式 、 简欧 、 中式 ． 灰色万字花格 YlY21AA145A 长青系列 DECORATIVETILE ． 青灰万字缠回纹 Y | × 21AA144A 点金系列 DECORATIVE T 还 E ， 棕色双拱纹 ZFC10B186D 全系产品搭配 ] 74 一"},{"src":"../pages/178.webp","thumb":"../pages_thumb/178.webp","hd":"../pages_hd/178.webp","t":"效果展示 DECORATIVE TILE ． 姒以姒以 ‰ 姒姒以以以以姒 ' 以以以以姒以 ． 以姒以 “ 姒以以姒以姒以 一 ] 77"},{"src":"../pages/179.webp","thumb":"../pages_thumb/179.webp","hd":"../pages_hd/179.webp","t":"立 t 俨吊钔日 》 0 能 0- 《 0 ] 76 一"},{"src":"../pages/180.webp","thumb":"../pages_thumb/180.webp","hd":"../pages_hd/180.webp","t":"0 一雩 0 效果展示 DECORATIVE T 比 E 厶丶 一 ] 79"},{"src":"../pages/181.webp","thumb":"../pages_thumb/181.webp","hd":"../pages_hd/181.webp","t":"立 t 俨 （ 点钔日 ] 78 一"},{"src":"../pages/182.webp","thumb":"../pages_thumb/182.webp","hd":"../pages_hd/182.webp","t":"． 岁月流金 A × P3049740B ． 复古黄色缠枝纹 A × C3049760C ． 复古黄色墨韵升花 A × D3049750C 300 × 300 × 10mm ， 10 片 / 箱 ， 19KG / 箱 ． 应用风格 | 新中式 、 简欧 、 中式 ， 岁月如歌 A × P3079960B ． 复古棕色缠枝纹 A × C3079980C ． 复古棕色墨韵升花 A × D3079970C 笙花系列 DECORATIVE TILE ． 岁月留痕 A × P3m9860B ． 复古灰色缠枝纹 A × C3m9850C ． 复古灰色墨韵升花 A × D3m9840C"},{"src":"../pages/183.webp","thumb":"../pages_thumb/183.webp","hd":"../pages_hd/183.webp","t":"夏 tlJF 吊偵钔日 ． 复古金色卷草花纹 A × B3049770B 300 × 300 × 10mm ． 10 片 / 箱 ． 19KG / 箱 ． 应用风格丨新中式 、 简欧 、 中式 ] 80 一 ． 复古棕色卷草花纹 A × B3090000C ． 复古红色卷草花纹 A × B3079990C 全系产品搭配"},{"src":"../pages/184.webp","thumb":"../pages_thumb/184.webp","hd":"../pages_hd/184.webp","t":"笙花系列 DECORATIVE 到 L E ． 黑色复古地砖 A × A30 ] 9890C ． 灰色复古地砖 A × A3049820D 3 0 0 × 3 0 0 × 1 3 · 5 m m ， 7 片 / 箱 ． 12KG / 箱 ． 应用风格 | 新中式 、 简欧 、 中式 · 棕色复古地砖 A × A3049850C 一 ] 83"},{"src":"../pages/185.webp","thumb":"../pages_thumb/185.webp","hd":"../pages_hd/185.webp","t":"立 tlJF 吊钔日 ． 浅灰色中式云纹 ZFE11A355D ． 浅灰色祥瑞呈祥 ZFH11A354D ， 浅灰色夔龙纹 ZFG11A353D 3 0 0 × 3 0 0 × 1 3 · 5 m m ， 7 片 / 箱 ． 12KG / 箱 ． 应用风格丨新中式 、 简欧 、 中式 ] 82 一 ． 棕褐色中式云纹 ZFE11A350C ． 棕褐色祥瑞呈祥 ZFH11A352C ， 棕褐色夔龙纹 ZFG11A351C ． 黑灰色中式云纹 ZFE11A202C ． 黑灰色祥瑞呈祥 ZFH11A204C ， 黑灰色夔龙纹 ZFG11A203C 全系产品搭配"},{"src":"../pages/186.webp","thumb":"../pages_thumb/186.webp","hd":"../pages_hd/186.webp","t":"效果展示 DECORATIVE T 比 E 酽过嘲 ， 酽 0 嘲 一 ] 85"},{"src":"../pages/187.webp","thumb":"../pages_thumb/187.webp","hd":"../pages_hd/187.webp","t":"夏 t 俨吊偵日 ] 84 一"},{"src":"../pages/188.webp","thumb":"../pages_thumb/188.webp","hd":"../pages_hd/188.webp","t":"效果展示 DECORATIVETILE 一 ] 87"},{"src":"../pages/189.webp","thumb":"../pages_thumb/189.webp","hd":"../pages_hd/189.webp","t":"囗 86 一 目"},{"src":"../pages/190.webp","thumb":"../pages_thumb/190.webp","hd":"../pages_hd/190.webp","t":"新国风二 0 五行系列 仁木 ． 0 龙木 × GMB ： 5A208A 柱头搭配 PRO MAX•±Tæ ． CF65098323 柱身主砖 新风 1.0 五行糸列 仁木 ． 0 龙哂木 XGMD11A208A 装饰线 、 线 新国风二 0 五行系列 0 人 0 龙木 XGMA14A208A 柱墩装饰 的 PRO MAX• 墨玉绿 ， AC 下凸 20 83 柱墩主砖 复杂造型分解图 GUANGTAO 造型做批荡 外培砖转角 45 度切角拼接 造型做批荡 外墙砖转角 45 度切角拼接 外墙砖转角 45 度切角拼接 ， 新国冈系列产品用百粘胶粘贴 ， 四周留 8mm 黑色缝 外墙砖转角 45 度切角拼接 ， 新国风系列产品用百 粘胶粘贴 新国风 1.0 五行系列产品搭配 一 ] 89"},{"src":"../pages/191.webp","thumb":"../pages_thumb/191.webp","hd":"../pages_hd/191.webp","t":"子捂配与分解 全系产品搭配 月 BOU 丆 均可通配 ， 可实现自由随心组合应用 ， 吝种冈格轻松驾驭 。 五行新国风 。 黄金搭档 、 窗线 、 铭片卑族徽系列产品必须使用百粘胶 ， 其余产品可使用瓷砖胶粘贝占 ] 88 一 效果图仅供参考 ， 产品颜色以实物为准"},{"src":"../pages/192.webp","thumb":"../pages_thumb/192.webp","hd":"../pages_hd/192.webp","t":"义金 ． 白虎曜金系列 ACF6509818B YFB03A059C YFH03A064C YCL09A022D 仁木 · 青龙木系列 ALWG05300B ALWG19814D YCL09A136B YFB03A185C 訕帽帽 1 智水 ． 玄武静水系列 ALYG09832D ACF6109832B DCUA09838A YCL09A136B YCQ06A141C l{lilllil 礼火 ． 朱雀炽焰系列 ALYG09832D ACF6179122B YCL09A624B ZGM02A688B 柱子搭配 GUANGTAO 信土 ． 黄龙厚土系列 ACF6109832B ALWG59810C YCL09A136B 新国风 1.0 五行系列产品搭配"},{"src":"../pages/193.webp","thumb":"../pages_thumb/193.webp","hd":"../pages_hd/193.webp","t":"子捂配与分解 干致系列 ． 笸 0 风信 鼎啡棕 ． DClJA791 的 3 线条搭配 新国风二 0 五行系列 礼火 ． 朱雀炽焰系列 × G 日 3 巧厶 608A 柱头搭配 至岩 ， 至 # 塋金@、 AC 下 65492403 柱身主砖 新风 1.0 五行糸列 礼火 ． 朱雀炽焰系列 火司线 XGHD11A608A 装饰线 、 线 P O MAX• ． AC 下 65791093 柱墩主砖 新团风 1.0 五行系列 礼火 ， 朱雀炽系列 朱雀 0 《 花 × GH 厶 14 厶 608A 柱墩装饰 干致系到 ． 黄金些 同线辄啡棕 （ 大 ） ． DCYD7 093 线条搭配 新国风 1.0 五行系列产品搭配 ] 9 0 一 造型做批荡 造型做批荡 ， 外墙砖 、 窗线转角 45 度切角拼接 ， 用百粘胶粘贴 外墙砖转角 45 度切角拼接 ， 新国冈系列产品用百粘胶粘贴 外砖 、 黄金搭档系列产品转角 45 度切角拼接 ， 用百粘胶粘贴 新国风系列产品转角 45 度切角拼接 ， 用百粘胶粘贴 造型做批荡 外墙砖转角 45 度切角拼接 造型做批荡 窗线转角 45 度切角拼接 ， "},{"src":"../pages/194.webp","thumb":"../pages_thumb/194.webp","hd":"../pages_hd/194.webp","t":"复杂造型分解图 GUANGTAO 岩 PRO MAX• 墨玉绿 、 ACF6520 83 搭配砖 造型做批荡 外墙砖直接粘贴在造型上 PRO MA × ． 帝 T 白 、 AC 下 65098323 柱身主砖 造型做批荡 外墙砖直接粘贴在造型上 转角 45 度切角拼接 造型做批荡 外墙砖直接粘贴在造型上 ， 转角 45 度切角拼接 ， 两边留 5mm 黑缝 造型做批荡 外砖直接粘贴在造型上 ， 转角 45 度切角拼接 ， 两边留 5mm 黑缝 一 ] 93"},{"src":"../pages/195.webp","thumb":"../pages_thumb/195.webp","hd":"../pages_hd/195.webp","t":"子捂配与分解 致系到 ． 金出 国线芝@白 （ 大 ） · DC 、 ' D09838A 线条搭配 景致系列 ． 塋金些 方线芝麻白 〔 小 ） · DCTC09838A 线条搭配 造型做批荡 ， 黄金搭档系列转角 45 度切角拼接 ， 用百粘胶粘贴 造型做批荡 ， 窗线 、 黄金搭档系列转角 45 度切角拼接 ， 用百粘胶粘贴 外培砖转角 45 度切角拼接 的 PRO ． CF6509838A 线条搭配 ] 92 一 外砖转角 45 度切角拼接 外墙砖转角 45 度切角拼接 外砖用百粘胶粘贴在砖面上 ， 左右转角 45 度切角拼接 干致系到 ． 笸以风情 芝白 · DCUAOD838A 线条搭配"},{"src":"../pages/196.webp","thumb":"../pages_thumb/196.webp","hd":"../pages_hd/196.webp","t":"ACF6509818B AKZ6519465B DCUA79109B YCL09A136B Y ℃ 21AA142B YC N 0 5B617 D ALWG59810C ACF6109838A YFH03A205C YCC05A307B ACF6549240B AKZ6519465B YFA05A517B YFH03B357D Y ℃ 21A520C ZFH11A204C ALXG09958C ALWG59897C ACF6179109B Y ℃ 21A520C ACF6179109B ALYG79109D YCL07B618E AXB3090000C Z FC 10 B 186 D ALYG79111D AC F617911 IA YFH03B357D ZFG11A353D 0 ACF6179109B ALWG59897C ALYG09832D YFB03B686D ACF6509818B ALYG09818D ACF6179109B YFB03A059C ALYG79111D ACF6179111A Y ℃ 21A520C ACF6109838A ALYG09838D YFH03B"},{"src":"../pages/197.webp","thumb":"../pages_thumb/197.webp","hd":"../pages_hd/197.webp","t":"子捂配与分解 干致糸列 ． 金出 线金 （ 大 ） · DC 、 ' D49280A 线条搭配 干致系列 ． 金些 国线績金麻 （ 小 ） · DC 、 ℃ 49280A 线条搭配 点金糸列 · YC006 29C 点金搭配 造型做批荡 ， 外墙砖直接粘贴在造型上 造型做批荡 黄金搭档系列转角 45 度切角拼接 用百粘胶粘贴 点金转角 45 度切角拼接 ， 用百粘胶粘贴 ] 94 一 复杂造型分解图 GUANGTAO 造型做批荡 外墙砖直接粘贴在造型上 转角 45 度切角拼接 造型做批荡 外培砖直接粘贴在造型上 转角 45 度切角拼接 黄金搭档系列产品 用百粘胶直接粘贴在外墙砖上 丿肀 RO C 下 6549280A 柱身主砖 点金糸到 ． Y 刁 05 厶 0683 点金线"},{"src":"../pages/198.webp","thumb":"../pages_thumb/198.webp","hd":"../pages_hd/198.webp","t":""},{"src":"../pages/199.webp","thumb":"../pages_thumb/199.webp","hd":"../pages_hd/199.webp","t":"窗台捂配与分解 的 PROMA × ． 光粉 ， AC 下 65791 A 别墅主砖 的 PROM 厶 × ． 0 、 ACF65791093 窗套搭配 丹石 ． 丹光粉 ． ALYG79111D 窗套线 干致糸 0 于黄金些 方线啡棕 （ 小 ） ． DOC791093 窗套线 ] 96 一 复杂造型分解图 GUANGTAO 转角处 45 度切角拼接 造型需提前放线固定位置 ， 砖底涂百粘胶 所有转角处 45 度切角拼接 所有转角处 45 度切角拼接 造型需要砖上贴砖 ， 砖底涂百粘胶"},{"src":"../pages/200.webp","thumb":"../pages_thumb/200.webp","hd":"../pages_hd/200.webp","t":"五厂另墅孬砖 高端外墙用广殉 广宁广陶陶瓷有限公司 G U A N G N | N G G U A N G TA 0 C E R A M 跹 S C 0 ” LT D 营销中心 ： 佛山市禅城区季华西路瓷海国际 C16 栋 5 彐 0 号 生产基地 ： 广东省肇庆市广宁县南街镇本策村委会东乡路段"}];
+const CHAPTERS = [{"name":"封面 / 品牌简介 / 目录","p":1},{"name":"现代风 · 贝聿铭大师系列","p":7},{"name":"金塔系列","p":9},{"name":"中银系列","p":10},{"name":"苏博系列","p":11},{"name":"大 G 系列","p":19},{"name":"星纹系列","p":23},{"name":"新国风 1.0 五行系列","p":25},{"name":"义金 · 白虎曜金","p":27},{"name":"仁木 · 青龙栖木","p":31},{"name":"智水 · 玄武静水","p":35},{"name":"礼火 · 朱雀炽焰","p":39},{"name":"信土 · 黄龙厚土","p":43},{"name":"五行 · 配套窗台板","p":47},{"name":"琇岩系列","p":51},{"name":"至尊 · 琇岩","p":53},{"name":"琇岩 · PRO MAX","p":61},{"name":"琇岩 · PLUS","p":73},{"name":"琇岩（285×75）","p":79},{"name":"琇岩 · MINI","p":83},{"name":"丹霞石","p":85},{"name":"琇岩 · 丹霞石","p":87},{"name":"星闪万相","p":99},{"name":"星闪万相 MINI","p":107},{"name":"星钻","p":111},{"name":"琇石系列","p":115},{"name":"金砂岩","p":116},{"name":"珠壁石","p":119},{"name":"秦韵石","p":125},{"name":"戈壁砂影","p":129},{"name":"磨砂砖","p":133},{"name":"丹青石","p":135},{"name":"仿劈开","p":137},{"name":"霞辉岩","p":139},{"name":"景致系列","p":143},{"name":"简欧风尚","p":145},{"name":"简欧风情","p":146},{"name":"景致 · 黄金搭档","p":147},{"name":"现代轻奢","p":159},{"name":"现代格调","p":161},{"name":"顺水归堂（滴水线）","p":167},{"name":"景致 · 配套窗台板","p":171},{"name":"文创 · 长青系列","p":174},{"name":"点金系列","p":175},{"name":"礼献系列（雕刻）","p":176},{"name":"笙花系列（地砖）","p":181},{"name":"柱子搭配 / 造型分解","p":189}];
+const N = PAGES.length;
+const RATIO = 743 / 1100;
+
+const $ = s => document.querySelector(s);
+const imgL = $('#imgL'), imgR = $('#imgR'), imgF = $('#imgF'), imgB = $('#imgB');
+const leaf = $('#leaf'), gloss = $('#gloss'), stage = $('#stage'), book = $('#book');
+
+/* ---------- 尺寸自适应 ---------- */
+function fit() {
+  const r = stage.getBoundingClientRect();
+  const narrow = window.innerWidth <= 820;
+  // 窄屏只显示单页：把书缩成半本
+  const availW = r.width - (narrow ? 24 : 150);
+  const availH = r.height - (narrow ? 16 : 40);
+  let ph = Math.min(availH, availW / (2 * RATIO));
+  let pw = ph * RATIO;
+  if (narrow) { pw = ph * RATIO; }
+  document.documentElement.style.setProperty('--pw', pw.toFixed(1) + 'px');
+  document.documentElement.style.setProperty('--ph', ph.toFixed(1) + 'px');
+}
+
+/* ---------- 图片懒加载 ---------- */
+const loaded = new Set();
+const PH_SRC = 'data:image/webp;base64,UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA==';
+function srcOf(i) { return (i >= 0 && i < N) ? PAGES[i].src : PH_SRC; }
+function want(i) {
+  if (i < 0 || i >= N || loaded.has(i)) return;
+  const im = new Image();
+  im.onload = () => loaded.add(i);
+  im.src = PAGES[i].src;
+}
+function setImg(el, i) {
+  const s = srcOf(i);
+  if (el.getAttribute('src') !== s) el.setAttribute('src', s);
+  want(i); want(i + 1); want(i - 1);
+}
+
+/* ---------- 静态渲染 ---------- */
+let sp = 0;            // 当前跨页序号：左=2sp 右=2sp+1
+let busy = false;
+
+function paint() {
+  leaf.style.display = 'none';
+  leaf.style.transform = 'rotateY(0deg)';
+  setImg(imgL, 2 * sp);
+  setImg(imgR, 2 * sp + 1);
+  // 预取
+  for (let k = 2 * sp; k <= 2 * sp + 7; k++) want(k);
+  updateUI();
+}
+
+function updateUI() {
+  const left = 2 * sp + 1, right = Math.min(2 * sp + 2, N);
+  $('#pNow').textContent = left + (sp === 0 ? '' : '') + (right > left ? '–' + right : '');
+  $('#pNow').textContent = (right > left) ? (left + '–' + right) : String(left);
+  $('#tip').textContent = '第 ' + (left) + (right > left ? '–' + right : '') + ' 页 / 共 ' + N + ' 页';
+  $('#bar i').style.width = ((sp * 2 + 2) / N * 100).toFixed(1) + '%';
+  $('#prev').disabled = sp <= 0;
+  $('#next').disabled = 2 * sp + 3 >= N;
+  try { localStorage.setItem('gt3d-page', String(sp)); } catch (e) {}
+}
+
+/* ---------- 翻页动画 ---------- */
+const EASE = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+function flip(next) {
+  if (busy) return;
+  if (next && 2 * sp + 3 >= N) return;
+  if (!next && sp <= 0) return;
+  busy = true;
+  document.body.classList.add('busy');
+
+  let a0, a1;
+  if (next) {
+    setImg(imgF, 2 * sp + 1);       // 正在翻的正面 = 旧的右页
+    setImg(imgB, 2 * sp + 2);       // 翻过去后的背面 = 新的左页
+    setImg(imgR, 2 * sp + 3);       // 底下露出的新右页
+    a0 = 0; a1 = -180;
+  } else {
+    setImg(imgF, 2 * sp - 1);       // 翻回来的正面 = 新的右页
+    setImg(imgB, 2 * sp);           // 背面 = 旧的左页
+    setImg(imgL, 2 * sp - 2);       // 底下露出的新左页
+    a0 = -180; a1 = 0;
+  }
+  leaf.style.display = 'block';
+  leaf.style.transform = 'rotateY(' + a0 + 'deg)';
+
+  const t0 = performance.now(), DUR = 680;
+  function step(now) {
+    const t = Math.min(1, (now - t0) / DUR);
+    const e = EASE(t);
+    const ang = a0 + (a1 - a0) * e;
+    leaf.style.transform = 'rotateY(' + ang + 'deg) translateZ(' + (Math.sin(Math.PI * t) * 12).toFixed(1) + 'px)';
+    // 光影：翻动峰值最暗
+    const k = Math.sin(Math.PI * t);
+    gloss.style.opacity = (k * .85).toFixed(3);
+    gloss.style.background = next
+      ? 'linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,0) 62%)'
+      : 'linear-gradient(270deg,rgba(0,0,0,.55),rgba(0,0,0,0) 62%)';
+    if (t < 1) { requestAnimationFrame(step); return; }
+    sp = next ? sp + 1 : sp - 1;
+    gloss.style.opacity = 0;
+    busy = false;
+    document.body.classList.remove('busy');
+    paint();
+  }
+  requestAnimationFrame(step);
+}
+
+/* ---------- 交互 ---------- */
+$('#next').onclick = () => flip(true);
+$('#prev').onclick = () => flip(false);
+$('#pNext').onclick = () => flip(true);
+$('#pPrev').onclick = () => flip(false);
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); flip(true); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); flip(false); }
+  else if (e.key === 'Home') { sp = 0; paint(); }
+  else if (e.key === 'End') { sp = Math.max(0, Math.floor((N - 2) / 2)); paint(); }
+  else if (e.key === 'Escape') { closeAll(); }
+  else if (e.key === 't' || e.key === 'T') { toggleToc(); }
+});
+
+let wheelLock = 0;
+stage.addEventListener('wheel', e => {
+  e.preventDefault();
+  const now = Date.now();
+  if (now - wheelLock < 420) return;
+  wheelLock = now;
+  if (e.deltaY > 0 || e.deltaX > 0) flip(true); else flip(false);
+}, { passive: false });
+
+// 拖拽翻页
+let drag = null;
+stage.addEventListener('pointerdown', e => {
+  if (busy) return;
+  const r = stage.getBoundingClientRect();
+  const rightHalf = (e.clientX - r.left) > r.width / 2;
+  drag = { x0: e.clientX, y0: e.clientY, right: rightHalf, moved: false };
+  stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener('pointermove', e => {
+  if (!drag || busy) return;
+  const dx = e.clientX - drag.x0;
+  if (Math.abs(dx) > 6) drag.moved = true;
+  const pw = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pw')) || 500;
+  if (drag.moved) {
+    // 轻量预览：让整本书轻微倾斜，松手才真正翻页
+    const k = Math.max(-1, Math.min(1, dx / (pw * 1.2)));
+    book.style.transform = 'rotateX(7deg) rotateY(' + (k * 6).toFixed(2) + 'deg) scale(.995)';
+  }
+});
+stage.addEventListener('pointerup', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+  book.style.transform = 'rotateX(7deg) rotateY(0deg) scale(.995)';
+  const pw = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pw')) || 500;
+  if (Math.abs(dx) > pw * 0.16 && Math.abs(dx) > Math.abs(dy)) {
+    dx < 0 ? flip(true) : flip(false);
+  }
+  drag = null;
+});
+
+/* ---------- 目录 ---------- */
+function buildToc() {
+  const el = $('#tocList');
+  if (el.dataset.done) return;
+  el.dataset.done = '1';
+  el.innerHTML = CHAPTERS.map(c =>
+    '<a data-sp="' + Math.floor((c.p - 1) / 2) + '">' + c.name + '<i>' + c.p + '</i></a>').join('');
+  el.onclick = e => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    sp = Math.max(0, Math.min(Math.floor((N - 2) / 2), parseInt(a.dataset.sp, 10) || 0));
+    paint();
+    toggleToc(false);
+  };
+}
+function toggleToc(force) {
+  buildToc();
+  const on = force !== undefined ? force : !$('#toc').classList.contains('on');
+  $('#toc').classList.toggle('on', on);
+  $('#tocMask').classList.toggle('on', on);
+}
+$('#btnToc').onclick = () => toggleToc();
+$('#tocMask').onclick = () => toggleToc(false);
+
+/* ---------- 放大 ---------- */
+let zScale = 1, zx = 0, zy = 0;
+function openZoom() {
+  const i = Math.min(N - 1, 2 * sp + 1);
+  $('#zoomImg').src = PAGES[i].hd || PAGES[i].src;
+  zScale = 1; zx = 0; zy = 0; applyZoom();
+  $('#zoom').classList.add('on');
+}
+function applyZoom() {
+  $('#zoomImg').style.transform = 'translate(-50%,-50%) translate(' + zx + 'px,' + zy + 'px) scale(' + zScale + ')';
+}
+$('#btnZoom').onclick = openZoom;
+$('#zoom').onclick = e => { if (e.target.id === 'zoom') closeAll(); };
+$('#zoom').addEventListener('wheel', e => {
+  e.preventDefault();
+  zScale = Math.max(1, Math.min(5, zScale * (e.deltaY > 0 ? .9 : 1.1)));
+  applyZoom();
+}, { passive: false });
+let zp = null;
+$('#zoom').addEventListener('pointerdown', e => { zp = { x: e.clientX - zx, y: e.clientY - zy }; });
+$('#zoom').addEventListener('pointermove', e => {
+  if (!zp || zScale <= 1) return;
+  zx = e.clientX - zp.x; zy = e.clientY - zp.y; applyZoom();
+});
+$('#zoom').addEventListener('pointerup', () => { zp = null; });
+
+/* ---------- 3D 展台 ---------- */
+let d3i = 0, rx = 10, ry = -24, d3scale = 1;
+function d3Src(i) {
+  const p = PAGES[Math.max(0, Math.min(N - 1, i))];
+  return p.hd || p.src;
+}
+function paintD3() {
+  const s = d3Src(d3i);
+  $('#scene').style.setProperty('--tex', 'url("' + s + '")');
+  applyD3();
+}
+function applyD3() {
+  const sc = $('#scene').style;
+  sc.setProperty('--rx', rx.toFixed(1) + 'deg');
+  sc.setProperty('--ry', ry.toFixed(1) + 'deg');
+  sc.setProperty('--sc', d3scale.toFixed(2));
+}
+$('#btn3d').onclick = () => {
+  d3i = Math.min(N - 1, 2 * sp + 1);
+  paintD3();
+  $('#d3').classList.add('on');
+};
+$('#d3Close').onclick = closeAll;
+$('#d3Prev').onclick = () => { d3i = Math.max(0, d3i - 1); paintD3(); };
+$('#d3Next').onclick = () => { d3i = Math.min(N - 1, d3i + 1); paintD3(); };
+$('#d3Skin').onclick = () => {
+  const c = $('#card');
+  c.dataset.hue = c.dataset.hue ? '' : '1';
+  c.style.filter = c.dataset.hue ? 'hue-rotate(18deg) saturate(.75)' : '';
+};
+let d3drag = null;
+$('#d3').addEventListener('pointerdown', e => {
+  if (e.target.tagName === 'BUTTON') return;
+  d3drag = { x: e.clientX, y: e.clientY, rx, ry };
+  $('#d3').setPointerCapture(e.pointerId);
+});
+$('#d3').addEventListener('pointermove', e => {
+  if (!d3drag) return;
+  ry = d3drag.ry + (e.clientX - d3drag.x) * .3;
+  rx = Math.max(-30, Math.min(45, d3drag.rx - (e.clientY - d3drag.y) * .22));
+  applyD3();
+});
+$('#d3').addEventListener('pointerup', () => { d3drag = null; });
+$('#d3').addEventListener('wheel', e => {
+  e.preventDefault();
+  d3scale = Math.max(.55, Math.min(2.2, d3scale * (e.deltaY > 0 ? .92 : 1.08)));
+  applyD3();
+}, { passive: false });
+$('#d3').addEventListener('dblclick', () => { rx = 10; ry = -24; d3scale = 1; applyD3(); });
+
+function closeAll() {
+  $('#zoom').classList.remove('on');
+  $('#d3').classList.remove('on');
+  toggleToc(false);
+  if (document.fullscreenElement) document.exitFullscreen();
+}
+
+/* ---------- 全屏 ---------- */
+$('#btnFull').onclick = () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+};
+
+/* ---------- 启动 ---------- */
+fit();
+try {
+  const saved = parseInt(localStorage.getItem('gt3d-page') || '0', 10);
+  sp = Math.max(0, Math.min(Math.floor((N - 2) / 2), isNaN(saved) ? 0 : saved));
+} catch (e) {}
+paint();
+window.addEventListener('resize', () => { fit(); });
+window.addEventListener('orientationchange', () => setTimeout(fit, 200));
+</script>
+</body>
+</html>
