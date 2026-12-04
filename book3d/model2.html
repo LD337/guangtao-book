@@ -49,16 +49,16 @@ header{position:fixed;left:26px;top:20px;right:26px;display:flex;align-items:fle
 .badge{display:inline-block;margin-top:10px;padding:4px 8px;border:1px solid rgba(111,230,255,.35);
   color:var(--cyan);font-size:10.5px;letter-spacing:.14em;border-radius:2px}
 
-#bottom{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;
+#bottom{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;
   background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:9px 11px;z-index:6;
   backdrop-filter:blur(10px);box-shadow:0 18px 60px rgba(0,0,0,.55);flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 40px)}
-.btn{background:transparent;border:1px solid rgba(255,255,255,.14);color:#cdd8e2;padding:7px 11px;border-radius:2px;
+.btn{background:transparent;border:1px solid rgba(255,255,255,.14);color:#cdd8e2;padding:7px 10px;border-radius:2px;
   font-size:12px;cursor:pointer;letter-spacing:.08em;transition:.16s;white-space:nowrap}
 .btn:hover{border-color:var(--gold);color:#fff;background:rgba(216,180,106,.1)}
 .btn.on{background:linear-gradient(180deg,rgba(216,180,106,.9),rgba(184,146,84,.85));color:#151006;border-color:transparent;font-weight:600}
 .sep{width:1px;height:22px;background:rgba(255,255,255,.12);margin:0 3px}
 .range{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--dim);letter-spacing:.1em}
-input[type=range]{-webkit-appearance:none;height:3px;width:96px;background:linear-gradient(90deg,var(--gold),rgba(255,255,255,.16));
+input[type=range]{-webkit-appearance:none;height:3px;width:72px;background:linear-gradient(90deg,var(--gold),rgba(255,255,255,.16));
   border-radius:2px;outline:none}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;
   background:#fff;box-shadow:0 0 12px rgba(216,180,106,.9);cursor:pointer}
@@ -229,8 +229,8 @@ floor.rotation.x = -Math.PI / 2; floor.position.y = -0.012; scene.add(floor);
   g.addColorStop(1, 'rgba(40,90,140,0)');
   x.fillStyle = g; x.fillRect(0, 0, 256, 256);
   const t = new THREE.CanvasTexture(c);
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 6.4),
-    new THREE.MeshBasicMaterial({ map: t, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: .85 }));
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 5.2),
+    new THREE.MeshBasicMaterial({ map: t, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: .5 }));
   m.rotation.x = -Math.PI / 2; m.position.y = -0.006; scene.add(m);
 })();
 
@@ -240,6 +240,21 @@ const ringMat = new THREE.MeshBasicMaterial({ color: 0x6fe6ff, transparent: true
   ring.material.opacity = 0.22 - i * 0.05;
   ring.rotation.x = -Math.PI / 2; ring.position.y = -0.008; scene.add(ring);
 });
+
+/* 接触阴影 */
+(function contactShadow() {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const x = c.getContext('2d');
+  const g = x.createRadialGradient(64, 64, 2, 64, 64, 62);
+  g.addColorStop(0, 'rgba(0,0,0,.85)');
+  g.addColorStop(.55, 'rgba(0,0,0,.35)');
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 1.15),
+    new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: .75, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.position.y = -0.004; scene.add(m);
+})();
 
 /* 粒子 */
 const dustGeo = new THREE.BufferGeometry();
