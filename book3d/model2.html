@@ -645,14 +645,25 @@ function tick() {
 }
 
 /* ---------------- 启动 ---------------- */
-loadFaces(() => {
+let booted = false;
+function boot() {
+  if (booted) return; booted = true;
+  loadDone = true;
   DIM = build();
   applyGloss();
   setView('front');
   document.getElementById('cover').classList.add('gone');
   setTimeout(() => { document.getElementById('hint').style.opacity = '0'; }, 6000);
   tick();
-});
+}
+
+/* 第一张可用纹理就先出画面，其余后台补 */
+let loadDone = false;
+loadFaces(() => { loadDone = true; if (booted) { faceMesh.material.map = faceTex[S.idx] || null; faceMesh.material.needsUpdate = true; } });
+const bootTimer = setInterval(() => {
+  if (loadDone || (faceTex[0] !== undefined)) { clearInterval(bootTimer); boot(); }
+}, 120);
+setTimeout(() => { clearInterval(bootTimer); boot(); }, 9000);
 
 /* 尺寸变化时重建（保证 DIM 正确） */
 window.__dbg = { S, build, setView, SPECS, SERIES };
